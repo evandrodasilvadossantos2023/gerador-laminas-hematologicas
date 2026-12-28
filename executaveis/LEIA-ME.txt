@@ -1,0 +1,14 @@
+GERADOR DE LÂMINAS HEMATOLÓGICAS SINTÉTICAS
+Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia).
+
+WINDOWS 10/11: dois cliques em GeradorLaminas-Windows.exe.
+  Se aparecer um aviso azul: Mais informações > Executar assim mesmo.
+
+LINUX (Ubuntu 22.04, Debian 12 ou mais novo), no terminal:
+  chmod +x GeradorLaminas-Linux
+  ./GeradorLaminas-Linux
+
+macOS 11 ou mais novo (Intel): descompacte GeradorLaminas-macOS-x86_64.zip no próprio Mac e abra o aplicativo.
+  Se for bloqueado: Ajustes do Sistema > Privacidade e Segurança > Abrir Mesmo Assim.
+
+A primeira abertura pode demorar alguns segundos. Não é preciso instalar Python.

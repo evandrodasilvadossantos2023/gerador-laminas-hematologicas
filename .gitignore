@@ -3,10 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 
-# gerados: lâminas e executáveis (os executáveis são publicados em Releases)
+# arquivos gerados
 saida/
 build/
-executaveis/
 outputs/
 
 # cópias repetidas de imagens

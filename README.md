@@ -59,18 +59,18 @@ posição de cada célula já conhecida.
 
 ## Download
 
-Programa pronto para usar, sem instalar Python, na página de **[Releases](../../releases/latest)**:
+Programa pronto para usar, sem instalar Python. Clique no arquivo do seu sistema:
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | `GeradorLaminas-Windows.exe` | Dois cliques |
-| Linux (64 bits; Ubuntu 22.04, Debian 12 ou mais novo) | `GeradorLaminas-Linux` | `chmod +x GeradorLaminas-Linux` e depois `./GeradorLaminas-Linux` |
-| macOS 11 ou mais novo, Intel | `GeradorLaminas-macOS-x86_64.zip` | Descompacte e abra o aplicativo |
-| macOS 11 ou mais novo, Apple Silicon | `GeradorLaminas-macOS-arm64.zip` | Descompacte e abra o aplicativo |
+| Windows 10 ou 11 (64 bits) | [GeradorLaminas-Windows.exe](https://github.com/evandrodasilvadossantos2023/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-Windows.exe) (54 MB) | Dois cliques |
+| Linux (64 bits; Ubuntu 22.04, Debian 12 ou mais novo) | [GeradorLaminas-Linux](https://github.com/evandrodasilvadossantos2023/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-Linux) (92 MB) | `chmod +x GeradorLaminas-Linux` e depois `./GeradorLaminas-Linux` |
+| macOS 11 ou mais novo (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrodasilvadossantos2023/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-macOS-x86_64.zip) (43 MB) | Descompacte e abra o aplicativo |
 
 Os programas não têm assinatura digital paga, por isso o sistema pode exibir um aviso na primeira vez. No Windows,
 clique em **Mais informações** e em **Executar assim mesmo**. No macOS, tente abrir uma vez e depois vá em
 **Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim**. A primeira abertura pode demorar alguns segundos.
+A versão para macOS ainda não foi testada em um Mac. Em Apple Silicon, use a [instalação pelo código](#instalação-pelo-código).
 
 ## Instalação pelo código
 
@@ -259,7 +259,7 @@ flowchart TD
 | `laminas/visor.py` | Visor com zoom e barra de escala |
 | `laminas/estilo.qss`, `laminas/icones/` | Aparência da interface |
 | `construir.py` | Gera o executável do sistema atual |
-| `.github/workflows/` | Testa e gera os executáveis dos três sistemas no GitHub |
+| `executaveis/` | Programa pronto para Windows, Linux e macOS |
 | `tests/` | Testes automáticos do motor e da interface |
 | `docs/` | Imagens desta página |
 
@@ -336,12 +336,7 @@ pip install -r requirements.txt pyinstaller
 python construir.py
 ```
 
-O resultado fica em `executaveis/`. Para gerar os três sistemas de uma vez e publicar em Releases, envie uma tag:
-
-```bash
-git tag v2.0
-git push origin v2.0
-```
+O resultado fica em `executaveis/`.
 
 ## Limitações
 
