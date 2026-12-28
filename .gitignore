@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# gerados: lâminas e executáveis (os executáveis são publicados em Releases)
+saida/
+build/
+executaveis/
+outputs/
+
+# cópias repetidas de imagens
+docs/*-1.png

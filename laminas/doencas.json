@@ -1,0 +1,774 @@
+{
+  "credito": "Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia).",
+  "version": "3.0.0",
+  "source": "Hematologia morfológica clássica (Bain 2016, Hoffbrand 2018, Failace 2015, OMS)",
+  "aviso": "Proporções ilustrativas para ensino, não são valores de referência clínicos. Contagens por campo de 100x (1600x1000).",
+"diseases": [
+{
+  "code": "normal",
+  "label": "Sangue periférico normal",
+  "category": "fisiologico",
+  "identification": {
+    "rbc": [
+      "normocitose",
+      "normocromia"
+    ],
+    "wbc": [
+      "distribuicao_normal"
+    ],
+    "platelets": [
+      "quantidade_normal",
+      "morfologia_normal"
+    ]
+  },
+  "notes": "Ausência de alterações morfológicas significativas.",
+  "short_description": "Sangue periférico sem alterações morfológicas.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.99,
+      "policromatica": 0.01
+    },
+    "diametro": 7.5,
+    "cv": 0.05,
+    "palidez": 0.36,
+    "densidade": 1.0,
+    "arranjo": null,
+    "inclusoes": {},
+    "leucocitos": {
+      "neutrofilo": 0.6,
+      "linfocito": 0.3,
+      "monocito": 0.06,
+      "eosinofilo": 0.03,
+      "basofilo": 0.01
+    },
+    "n_leucocitos": [
+      1,
+      3
+    ],
+    "plaquetas": [
+      8,
+      18
+    ],
+    "plaqueta_um": 2.6,
+    "agregados": [
+      0,
+      0
+    ],
+    "tripanossomas": [
+      0,
+      0
+    ]
+  }
+},
+{
+  "code": "anemia_ferropriva",
+  "label": "Anemia ferropriva",
+  "category": "anemia",
+  "identification": {
+    "rbc": [
+      "microcitose",
+      "hipocromia",
+      "anisocitose"
+    ]
+  },
+  "notes": "Palidez central aumentada; hemácias pequenas.",
+  "short_description": "Anemia causada por deficiência de ferro.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.88,
+      "eliptocito": 0.06,
+      "codocito": 0.04,
+      "ovalocito": 0.02
+    },
+    "diametro": 6.3,
+    "cv": 0.12,
+    "palidez": 0.66,
+    "plaquetas": [
+      15,
+      30
+    ]
+  }
+},
+{
+  "code": "anemia_megaloblastica",
+  "label": "Anemia megaloblástica",
+  "category": "anemia",
+  "identification": {
+    "rbc": [
+      "macrocitose",
+      "ovalocitos"
+    ],
+    "wbc": [
+      "neutrofilos_hipersegmentados"
+    ]
+  },
+  "notes": "Deficiência de B12 ou folato.",
+  "short_description": "Anemia devido à deficiência de B12 ou folato.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.68,
+      "ovalocito": 0.26,
+      "dacriocito": 0.04,
+      "policromatica": 0.02
+    },
+    "diametro": 8.9,
+    "cv": 0.14,
+    "palidez": 0.28,
+    "densidade": 0.72,
+    "inclusoes": {
+      "howell_jolly": 0.02,
+      "pontilhado": 0.02
+    },
+    "leucocitos": {
+      "hipersegmentado": 0.75,
+      "neutrofilo": 0.1,
+      "linfocito": 0.15
+    },
+    "n_leucocitos": [
+      2,
+      3
+    ],
+    "plaquetas": [
+      3,
+      9
+    ],
+    "plaqueta_um": 3.0
+  }
+},
+{
+  "code": "anemia_doenca_cronica",
+  "label": "Anemia da doença crônica",
+  "category": "anemia",
+  "identification": {
+    "rbc": [
+      "normocitose_ou_microcitose",
+      "normocromia"
+    ]
+  },
+  "notes": "Morfologia pouco específica.",
+  "short_description": "Anemia associada a inflamação/doença crônica.",
+  "lamina": {
+    "diametro": 7.1,
+    "cv": 0.07,
+    "palidez": 0.42,
+    "densidade": 0.82
+  }
+},
+{
+  "code": "anemia_falciforme",
+  "label": "Anemia falciforme",
+  "category": "hemoglobinopatia",
+  "identification": {
+    "rbc": [
+      "falciformes",
+      "drepanocitos",
+      "anisopoiquilocitose",
+      "codocitos",
+      "hemacias_densas"
+    ],
+    "inclusions": [
+      "howell_jolly"
+    ],
+    "reticulocytes": [
+      "policromasia"
+    ]
+  },
+  "notes": "Hemácias em forma de foice, anisopoiquilocitose importante, células-alvo frequentes, hemácias densas/desidratadas. Possíveis Howell-Jolly (se hipoesplenismo) e policromasia (reticulocitose).",
+  "short_description": "Hemoglobinopatia com hemácias falcizadas e anisopoiquilocitose.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.48,
+      "drepanocito": 0.26,
+      "codocito": 0.14,
+      "densa": 0.06,
+      "policromatica": 0.06
+    },
+    "cv": 0.1,
+    "densidade": 0.8,
+    "inclusoes": {
+      "howell_jolly": 0.03
+    },
+    "n_leucocitos": [
+      2,
+      4
+    ],
+    "plaquetas": [
+      15,
+      28
+    ]
+  }
+},
+{
+  "code": "talassemia",
+  "label": "Talassemia",
+  "category": "hemoglobinopatia",
+  "identification": {
+    "rbc": [
+      "microcitose",
+      "codocitos",
+      "anisopoiquilocitose"
+    ]
+  },
+  "notes": "Células-alvo frequentes.",
+  "short_description": "Hemoglobinopatia com microcitose e células-alvo.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.6,
+      "codocito": 0.24,
+      "dacriocito": 0.05,
+      "esquizocito": 0.04,
+      "eliptocito": 0.05,
+      "policromatica": 0.02
+    },
+    "diametro": 6.0,
+    "cv": 0.13,
+    "palidez": 0.64,
+    "inclusoes": {
+      "pontilhado": 0.03
+    }
+  }
+},
+{
+  "code": "esferocitose",
+  "label": "Esferocitose hereditária",
+  "category": "anemia_hemolitica",
+  "identification": {
+    "rbc": [
+      "esferocitos"
+    ]
+  },
+  "notes": "Ausência de palidez central.",
+  "short_description": "Anemia hemolítica hereditária com esferócitos.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.55,
+      "esferocito": 0.37,
+      "policromatica": 0.08
+    },
+    "cv": 0.09
+  }
+},
+{
+  "code": "eliptocitose",
+  "label": "Eliptocitose hereditária",
+  "category": "anemia_hemolitica",
+  "identification": {
+    "rbc": [
+      "eliptocitos"
+    ]
+  },
+  "notes": "Hemácias alongadas.",
+  "short_description": "Anemia hereditária com eliptócitos predominantes.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.25,
+      "eliptocito": 0.68,
+      "ovalocito": 0.07
+    }
+  }
+},
+{
+  "code": "g6pd_heinz",
+  "label": "Deficiência de G6PD",
+  "category": "anemia_hemolitica",
+  "identification": {
+    "rbc": [
+      "bite_cells",
+      "blister_cells",
+      "policromasia"
+    ]
+  },
+  "notes": "Células mordidas (bite cells) e em bolha. Corpos de Heinz não aparecem na coloração de Romanowsky: exigem coloração supravital.",
+  "short_description": "Células mordidas (bite cells) e em bolha. Corpos de Heinz não aparecem na coloração de Romanowsky: exigem coloração supravital.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.72,
+      "mordida": 0.12,
+      "bolha": 0.07,
+      "esferocito": 0.04,
+      "policromatica": 0.05
+    },
+    "densidade": 0.82
+  }
+},
+{
+  "code": "pos_esplenectomia",
+  "label": "Pós-esplenectomia",
+  "category": "outros",
+  "identification": {
+    "rbc": [
+      "howell_jolly"
+    ]
+  },
+  "notes": "Inclusões nucleares residuais.",
+  "short_description": "Howell-Jolly por hipoesplenismo/esplenectomia.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.9,
+      "codocito": 0.05,
+      "acantocito": 0.03,
+      "policromatica": 0.02
+    },
+    "inclusoes": {
+      "howell_jolly": 0.05,
+      "pontilhado": 0.01
+    },
+    "plaquetas": [
+      20,
+      35
+    ]
+  }
+},
+{
+  "code": "rouleaux",
+  "label": "Rouleaux eritrocitário",
+  "category": "disproteinemia",
+  "identification": {
+    "rbc": [
+      "rouleaux"
+    ]
+  },
+  "notes": "Empilhamento; comum em mieloma múltiplo.",
+  "short_description": "Empilhamento de hemácias por aumento de proteínas plasmáticas.",
+  "lamina": {
+    "arranjo": "rouleaux",
+    "hemacias": {
+      "normal": 1
+    }
+  }
+},
+{
+  "code": "aglutinacao",
+  "label": "Aglutinação eritrocitária",
+  "category": "autoimune",
+  "identification": {
+    "rbc": [
+      "aglutinacao"
+    ]
+  },
+  "notes": "Anticorpos frios/quentes.",
+  "short_description": "Aglutinação de hemácias por anticorpos (autoimune).",
+  "lamina": {
+    "arranjo": "aglutinacao",
+    "hemacias": {
+      "normal": 0.86,
+      "esferocito": 0.08,
+      "policromatica": 0.06
+    }
+  }
+},
+{
+  "code": "neutrofilia",
+  "label": "Neutrofilia",
+  "category": "infeccao_bacteriana",
+  "identification": {
+    "wbc": [
+      "neutrofilos_aumentados",
+      "granulacao_toxica"
+    ]
+  },
+  "short_description": "Aumento de neutrófilos, comum em infecções bacterianas.",
+  "lamina": {
+    "leucocitos": {
+      "neutrofilo": 0.64,
+      "toxico": 0.2,
+      "bastonete": 0.1,
+      "linfocito": 0.06
+    },
+    "n_leucocitos": [
+      6,
+      10
+    ]
+  }
+},
+{
+  "code": "linfocitose",
+  "label": "Linfocitose",
+  "category": "infeccao_viral",
+  "identification": {
+    "wbc": [
+      "linfocitos_aumentados",
+      "linfocitos_atipicos"
+    ]
+  },
+  "short_description": "Aumento de linfócitos, típico de infecções virais.",
+  "lamina": {
+    "leucocitos": {
+      "linfocito": 0.5,
+      "linfocito_reativo": 0.35,
+      "neutrofilo": 0.15
+    },
+    "n_leucocitos": [
+      5,
+      9
+    ]
+  }
+},
+{
+  "code": "monocitose",
+  "label": "Monocitose",
+  "category": "infeccao_cronica",
+  "identification": {
+    "wbc": [
+      "monocitos_aumentados"
+    ]
+  },
+  "short_description": "Aumento de monócitos, associado a inflamação crônica.",
+  "lamina": {
+    "leucocitos": {
+      "monocito": 0.65,
+      "neutrofilo": 0.22,
+      "linfocito": 0.13
+    },
+    "n_leucocitos": [
+      4,
+      7
+    ]
+  }
+},
+{
+  "code": "eosinofilia",
+  "label": "Eosinofilia",
+  "category": "alergia_parasitos",
+  "identification": {
+    "wbc": [
+      "eosinofilos_aumentados"
+    ]
+  },
+  "short_description": "Aumento de eosinófilos em alergias e parasitoses.",
+  "lamina": {
+    "leucocitos": {
+      "eosinofilo": 0.65,
+      "neutrofilo": 0.22,
+      "linfocito": 0.13
+    },
+    "n_leucocitos": [
+      4,
+      7
+    ]
+  }
+},
+{
+  "code": "basofilia",
+  "label": "Basofilia",
+  "category": "neoplasia_mieloproliferativa",
+  "identification": {
+    "wbc": [
+      "basofilos_aumentados"
+    ]
+  },
+  "short_description": "Aumento de basófilos, pode sugerir neoplasia mieloproliferativa.",
+  "lamina": {
+    "leucocitos": {
+      "basofilo": 0.55,
+      "neutrofilo": 0.25,
+      "eosinofilo": 0.1,
+      "linfocito": 0.1
+    },
+    "n_leucocitos": [
+      4,
+      7
+    ]
+  }
+},
+{
+  "code": "leucopenia",
+  "label": "Leucopenia",
+  "category": "citopenia",
+  "identification": {
+    "wbc": [
+      "leucocitos_reduzidos"
+    ]
+  },
+  "short_description": "Redução global de leucócitos no sangue periférico.",
+  "lamina": {
+    "n_leucocitos": [
+      0,
+      1
+    ]
+  }
+},
+{
+  "code": "leucemia_aguda",
+  "label": "Leucemia aguda (blastos circulantes)",
+  "category": "neoplasia_hematologica",
+  "identification": {
+    "wbc": [
+      "blastos"
+    ]
+  },
+  "notes": "Confirmação exige mielograma/imunofenotipagem.",
+  "short_description": "Presença de blastos circulantes compatível com leucemia aguda.",
+  "lamina": {
+    "leucocitos": {
+      "blasto": 0.85,
+      "linfocito": 0.1,
+      "neutrofilo": 0.05
+    },
+    "n_leucocitos": [
+      7,
+      11
+    ],
+    "densidade": 0.55,
+    "plaquetas": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "code": "trombocitopenia",
+  "label": "Trombocitopenia",
+  "category": "plaquetas",
+  "identification": {
+    "platelets": [
+      "quantidade_baixa"
+    ]
+  },
+  "short_description": "Redução na contagem de plaquetas, com risco hemorrágico.",
+  "lamina": {
+    "plaquetas": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "code": "trombocitose",
+  "label": "Trombocitose",
+  "category": "plaquetas",
+  "identification": {
+    "platelets": [
+      "quantidade_alta"
+    ]
+  },
+  "short_description": "Aumento na contagem de plaquetas (reacional ou clonal).",
+  "lamina": {
+    "plaquetas": [
+      45,
+      70
+    ],
+    "plaqueta_um": 2.9,
+    "agregados": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "code": "macroplaquetas",
+  "label": "Macroplaquetas",
+  "category": "plaquetas",
+  "identification": {
+    "platelets": [
+      "macroplaquetas"
+    ]
+  },
+  "short_description": "Plaquetas aumentadas de tamanho, podendo indicar produção acelerada.",
+  "lamina": {
+    "plaquetas": [
+      6,
+      12
+    ],
+    "plaqueta_um": 5.6
+  }
+},
+{
+  "code": "malaria",
+  "label": "Malária (Plasmodium spp.)",
+  "category": "parasitaria",
+  "identification": {
+    "parasites": [
+      "plasmodium_intraeritrocitario"
+    ]
+  },
+  "short_description": "Parasitemia por Plasmodium com formas intraeritrocitárias.",
+  "lamina": {
+    "inclusoes": {
+      "plasmodium_anel": 0.07,
+      "plasmodium_trofozoito": 0.012,
+      "plasmodium_gametocito": 0.006
+    },
+    "plaquetas": [
+      3,
+      8
+    ],
+    "densidade": 0.9
+  }
+},
+{
+  "code": "babesiose",
+  "label": "Babesiose",
+  "category": "parasitaria",
+  "identification": {
+    "parasites": [
+      "babesia_intraeritrocitaria"
+    ]
+  },
+  "short_description": "Infecção por Babesia com formas intraeritrocitárias.",
+  "lamina": {
+    "inclusoes": {
+      "babesia": 0.09
+    },
+    "densidade": 0.9
+  }
+},
+{
+  "code": "chagas",
+  "label": "Doença de Chagas (fase aguda)",
+  "category": "parasitaria",
+  "identification": {
+    "parasites": [
+      "trypanosoma_plasma"
+    ]
+  },
+  "short_description": "Tripomastigotas de T. cruzi circulantes no plasma (fase aguda).",
+  "lamina": {
+    "tripanossomas": [
+      1,
+      3
+    ],
+    "leucocitos": {
+      "linfocito": 0.55,
+      "linfocito_reativo": 0.15,
+      "neutrofilo": 0.22,
+      "monocito": 0.08
+    },
+    "n_leucocitos": [
+      2,
+      4
+    ]
+  }
+},
+{
+  "code": "microangiopatia",
+  "label": "Anemia hemolítica microangiopática",
+  "category": "anemia_hemolitica",
+  "notes": "Esquizócitos, policromasia e plaquetas reduzidas (PTT, SHU, CIVD).",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.78,
+      "esquizocito": 0.13,
+      "esferocito": 0.03,
+      "policromatica": 0.06
+    },
+    "densidade": 0.8,
+    "plaquetas": [
+      0,
+      3
+    ]
+  }
+},
+{
+  "code": "hepatopatia",
+  "label": "Hepatopatia",
+  "category": "outros",
+  "notes": "Células-alvo, acantócitos e macrocitose.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.62,
+      "codocito": 0.24,
+      "acantocito": 0.1,
+      "estomatocito": 0.04
+    },
+    "diametro": 8.3,
+    "plaquetas": [
+      3,
+      9
+    ]
+  }
+},
+{
+  "code": "uremia",
+  "label": "Uremia (doença renal)",
+  "category": "outros",
+  "notes": "Equinócitos (hemácias crenadas).",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.55,
+      "equinocito": 0.45
+    },
+    "densidade": 0.85
+  }
+},
+{
+  "code": "mielofibrose",
+  "label": "Mielofibrose",
+  "category": "neoplasia_mieloproliferativa",
+  "notes": "Dacriócitos, precursores mieloides e plaquetas grandes.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.66,
+      "dacriocito": 0.24,
+      "ovalocito": 0.08,
+      "policromatica": 0.02
+    },
+    "cv": 0.11,
+    "leucocitos": {
+      "neutrofilo": 0.55,
+      "bastonete": 0.25,
+      "blasto": 0.05,
+      "basofilo": 0.05,
+      "linfocito": 0.1
+    },
+    "n_leucocitos": [
+      3,
+      5
+    ],
+    "plaqueta_um": 3.8
+  }
+},
+{
+  "code": "mielodisplasia",
+  "label": "Síndrome mielodisplásica",
+  "category": "neoplasia_hematologica",
+  "notes": "Neutrófilos pseudo-Pelger, macrocitose e citopenias.",
+  "lamina": {
+    "hemacias": {
+      "normal": 0.82,
+      "ovalocito": 0.14,
+      "dacriocito": 0.04
+    },
+    "diametro": 8.4,
+    "cv": 0.13,
+    "densidade": 0.7,
+    "leucocitos": {
+      "pseudo_pelger": 0.6,
+      "linfocito": 0.3,
+      "blasto": 0.1
+    },
+    "n_leucocitos": [
+      2,
+      3
+    ],
+    "plaquetas": [
+      2,
+      6
+    ],
+    "plaqueta_um": 3.6
+  }
+},
+{
+  "code": "sepse",
+  "label": "Sepse (desvio à esquerda)",
+  "category": "infeccao_bacteriana",
+  "notes": "Bastonetes, granulação tóxica, corpúsculos de Döhle e vacúolos.",
+  "lamina": {
+    "leucocitos": {
+      "toxico": 0.45,
+      "bastonete": 0.35,
+      "neutrofilo": 0.15,
+      "monocito": 0.05
+    },
+    "n_leucocitos": [
+      5,
+      8
+    ],
+    "plaquetas": [
+      2,
+      7
+    ]
+  }
+}
+]
+}
