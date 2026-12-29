@@ -64,9 +64,9 @@ Programa pronto para usar, sem instalar Python. Clique no arquivo do seu sistema
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | [GeradorLaminas-Windows.exe](https://github.com/evandrosantos-cods/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-Windows.exe) (54 MB) | Dois cliques |
-| Linux (64 bits; Ubuntu 22.04, Debian 12 ou mais novo) | [GeradorLaminas-Linux](https://github.com/evandrosantos-cods/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-Linux) (92 MB) | `chmod +x GeradorLaminas-Linux` e depois `./GeradorLaminas-Linux` |
-| macOS 11 ou mais novo (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrosantos-cods/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-macOS-x86_64.zip) (43 MB) | Descompacte e abra o aplicativo |
+| Windows 10 ou 11 (64 bits) | [GeradorLaminas-Windows.exe](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-Windows.exe) (54 MB) | Dois cliques |
+| Linux (64 bits; Ubuntu 22.04, Debian 12 ou mais novo) | [GeradorLaminas-Linux](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-Linux) (92 MB) | `chmod +x GeradorLaminas-Linux` e depois `./GeradorLaminas-Linux` |
+| macOS 11 ou mais novo (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/raw/main/executaveis/GeradorLaminas-macOS-x86_64.zip) (43 MB) | Descompacte e abra o aplicativo |
 
 Os programas não têm assinatura digital paga, por isso o sistema pode exibir um aviso na primeira vez. No Windows,
 clique em **Mais informações** e em **Executar assim mesmo**. No macOS, tente abrir uma vez e depois vá em
@@ -78,7 +78,7 @@ A versão para macOS ainda não foi testada em um Mac. Em Apple Silicon, use a [
 Requer Python 3.10 ou mais novo.
 
 ```bash
-git clone https://github.com/evandrosantos-cods/gerador-laminas-hematologicas.git
+git clone https://github.com/evandrosantos-codes/gerador-laminas-hematologicas.git
 cd gerador-laminas-hematologicas
 pip install -r requirements.txt
 ```
