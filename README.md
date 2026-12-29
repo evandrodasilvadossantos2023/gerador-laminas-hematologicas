@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Gerador de Lâminas Hematológicas Sintéticas
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -355,3 +357,5 @@ O resultado fica em `executaveis/`.
 ## Licença
 
 Distribuído sob a licença [MIT](LICENSE): uso, modificação e distribuição livres, mantendo o crédito ao autor.
+
+</div>
