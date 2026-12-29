@@ -9,7 +9,7 @@ Programa que desenha campos microscópicos de esfregaço de sangue periférico, 
 May-Grünwald-Giemsa, a partir de 31 perfis hematológicos. Cada célula é construída por código, em
 micrômetros, e a imagem final passa por uma simulação da óptica do microscópio.
 
-**Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia).**
+**Desenvolvido para fins acadêmicos.**
 
 > [!WARNING]
 > As imagens são sintéticas e servem para ensino e pesquisa. **Não use para diagnóstico.** As proporções
