@@ -4,6 +4,7 @@
 ![PyQt6](https://img.shields.io/badge/Interface-PyQt6-41CD52)
 ![Versão 2.0](https://img.shields.io/badge/vers%C3%A3o-2.0-d5333b)
 ![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729661-1682D4)](https://doi.org/10.5281/zenodo.25729661)
 
 Programa que desenha campos microscópicos de esfregaço de sangue periférico, com aparência de coloração
 May-Grünwald-Giemsa, a partir de 31 perfis hematológicos. Cada célula é construída por código, em
