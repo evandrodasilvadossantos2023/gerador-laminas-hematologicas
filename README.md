@@ -2,16 +2,15 @@
 
 # Gerador de Lâminas Hematológicas Sintéticas
 
-[![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
-[![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729661-1682D4)](https://doi.org/10.5281/zenodo.25729661)
+[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#limitações)
+[![Licença](https://img.shields.io/github/license/evandrosantos-codes/gerador-laminas-hematologicas?label=licen%C3%A7a)](LICENSE)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![Pillow](https://img.shields.io/badge/Pillow-3776AB?logo=python&logoColor=white)](https://python-pillow.github.io)
-
-[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/gerador-laminas-hematologicas?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest)
+[![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
+[![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/gerador-laminas-hematologicas?label=atualizado)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/commits/main)
-[![Licença](https://img.shields.io/github/license/evandrosantos-codes/gerador-laminas-hematologicas?label=licen%C3%A7a)](LICENSE)
-[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#limitações)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729661-1682D4)](https://doi.org/10.5281/zenodo.25729661)
+[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/gerador-laminas-hematologicas?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest)
 
 Programa que desenha campos microscópicos de esfregaço de sangue periférico, com aparência de coloração
 May-Grünwald-Giemsa, a partir de 31 perfis hematológicos. Cada célula é construída por código, em
