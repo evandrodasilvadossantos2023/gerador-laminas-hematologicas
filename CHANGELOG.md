@@ -4,6 +4,7 @@ As versões seguem o formato `vMAIOR.MENOR.CORREÇÃO`.
 
 ## Não lançado
 
+- README em inglês e em português.
 - Interface migrada de PyQt6 (GPL v3) para Qt for Python / PySide6 (LGPL v3).
 - Testes automáticos a cada envio, `pyproject.toml` e verificação com Ruff.
 - Licença alterada para todos os direitos reservados.

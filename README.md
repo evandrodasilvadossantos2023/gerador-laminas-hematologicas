@@ -1,88 +1,89 @@
 <div align="justify">
 
-# Gerador de Lâminas Hematológicas Sintéticas
+# Synthetic Hematology Slide Generator
 
+**English** | [Português](README.pt-BR.md)
+
+[![Academic use](https://img.shields.io/badge/use-academic-6e7781)](#limitations)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729661-1682D4)](https://doi.org/10.5281/zenodo.25729661)
-[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#limitações)
-[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/evandrosantos-codes/gerador-laminas-hematologicas?label=updated)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/commits/main)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![Pillow](https://img.shields.io/badge/Pillow-3776AB?logo=python&logoColor=white)](https://python-pillow.github.io)
 [![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
-[![Testes](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/gerador-laminas-hematologicas/tests.yml?label=testes)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/actions/workflows/tests.yml)
-[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/gerador-laminas-hematologicas?label=atualizado)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/commits/main)
-[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/gerador-laminas-hematologicas?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest)
+[![Release](https://img.shields.io/github/v/release/evandrosantos-codes/gerador-laminas-hematologicas?label=release&color=d5333b)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/gerador-laminas-hematologicas/tests.yml?label=tests)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/actions/workflows/tests.yml)
 
-Programa que desenha campos microscópicos de esfregaço de sangue periférico, com aparência de coloração
-May-Grünwald-Giemsa, a partir de 31 perfis hematológicos. Cada célula é construída por código, em
-micrômetros, e a imagem final passa por uma simulação da óptica do microscópio.
+A program that draws microscope fields of peripheral blood smears, with the look of May-Grünwald-Giemsa
+staining, from 31 hematological profiles. Every cell is built by code, in micrometers, and the final image goes
+through a simulation of the microscope optics.
 
-**Desenvolvido para fins acadêmicos.**
+**Developed for academic purposes.**
 
 > [!WARNING]
-> As imagens são sintéticas e servem para ensino e pesquisa. **Não use para diagnóstico.** As proporções
-> celulares são ilustrativas e as lâminas ainda não foram validadas por especialistas.
+> The images are synthetic and meant for teaching and research. **Do not use them for diagnosis.** Cell proportions
+> are illustrative and the slides have not yet been validated by specialists. The program interface is in Portuguese.
 
-![Interface do programa](docs/interface.png)
+![Program interface](docs/interface.png)
 
-## Sumário
+## Contents
 
-- [Visão geral](#visão-geral)
-- [Galeria](#galeria)
+- [Overview](#overview)
+- [Gallery](#gallery)
 - [Download](#download)
-- [Instalação pelo código](#instalação-pelo-código)
-- [Uso](#uso)
-- [Saída e anotações](#saída-e-anotações)
-- [Condições disponíveis](#condições-disponíveis)
-- [Arquitetura](#arquitetura)
-- [Como a lâmina é gerada](#como-a-lâmina-é-gerada)
-- [Criar ou ajustar uma condição](#criar-ou-ajustar-uma-condição)
-- [Testes](#testes)
-- [Gerar os executáveis](#gerar-os-executáveis)
-- [Limitações](#limitações)
-- [Autor](#autor)
-- [Licença](#licença)
+- [Installing from source](#installing-from-source)
+- [Usage](#usage)
+- [Output and annotations](#output-and-annotations)
+- [Available conditions](#available-conditions)
+- [Architecture](#architecture)
+- [How a slide is generated](#how-a-slide-is-generated)
+- [Creating or adjusting a condition](#creating-or-adjusting-a-condition)
+- [Tests](#tests)
+- [Building the executables](#building-the-executables)
+- [Limitations](#limitations)
+- [License](#license)
 
-## Visão geral
+## Overview
 
-Lâminas reais dependem de amostras, equipamento e autorização de uso, e algumas alterações são raras na
-rotina. O gerador produz quantos campos forem necessários de cada condição, sem dados de pacientes e com a
-posição de cada célula já conhecida.
+Real slides depend on samples, equipment and permission of use, and some abnormalities are rare in routine work.
+The generator produces as many fields as needed for each condition, with no patient data and with the position of
+every cell already known.
 
-**O que o programa oferece**
+**What the program offers**
 
-- 31 condições: normal, anemias, hemoglobinopatias, alterações de leucócitos e plaquetas, neoplasias e parasitoses.
-- 15 tipos de hemácia, 11 de leucócito, 6 de inclusão ou parasita intraeritrocitário, plaquetas isoladas ou agregadas e *Trypanosoma*.
-- Objetivas de 100x e 40x, com dimensões de 400 × 300 até 4000 × 3000 pixels.
-- Controle de densidade de hemácias, coloração e artefatos (precipitado de corante e células rompidas).
-- Interface gráfica com visor, histórico e estatísticas, além de linha de comando para gerar em lote.
-- Anotações em JSON com a classe e a caixa delimitadora de cada célula.
-- Resultado reproduzível: os mesmos parâmetros e a mesma seed geram a mesma lâmina.
+- 31 conditions: normal, anemias, hemoglobinopathies, white cell and platelet changes, neoplasms and parasitic diseases.
+- 15 red cell types, 11 white cell types, 6 inclusion or intraerythrocytic parasite types, single or clumped platelets and *Trypanosoma*.
+- 100x and 40x objectives, with sizes from 400 × 300 up to 4000 × 3000 pixels.
+- Control of red cell density, staining and artifacts (stain precipitate and ruptured cells).
+- Graphical interface with viewer, history and statistics, plus a command line for batch generation.
+- JSON annotations with the class and bounding box of each cell.
+- Reproducible results: the same parameters and seed produce the same slide.
 
-## Galeria
+## Gallery
 
-![Doze condições geradas pelo programa](docs/galeria.jpg)
+![Twelve conditions generated by the program](docs/galeria.jpg)
 
-*Todas as imagens foram geradas pelo programa, com objetiva de 100x.*
+*All images were generated by the program, with the 100x objective.*
 
 ## Download
 
-Programa pronto para usar, sem instalar Python. Clique no arquivo do seu sistema:
+Ready-to-use program, no Python needed. Click the file for your system:
 
-| Sistema | Arquivo | Como abrir |
+| System | File | How to open |
 |---|---|---|
-| Windows 10 ou 11 (64 bits) | [GeradorLaminas-Windows.exe](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Windows.exe) (54 MB) | Dois cliques |
-| Linux (64 bits; Ubuntu 22.04, Debian 12 ou mais novo) | [GeradorLaminas-Linux](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Linux) (92 MB) | `chmod +x GeradorLaminas-Linux` e depois `./GeradorLaminas-Linux` |
-| macOS 11 ou mais novo (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-macOS-x86_64.zip) (43 MB) | Descompacte e abra o aplicativo |
+| Windows 10 or 11 (64-bit) | [GeradorLaminas-Windows.exe](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Windows.exe) (54 MB) | Double click |
+| Linux (64-bit; Ubuntu 22.04, Debian 12 or newer) | [GeradorLaminas-Linux](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Linux) (92 MB) | `chmod +x GeradorLaminas-Linux` then `./GeradorLaminas-Linux` |
+| macOS 11 or newer (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-macOS-x86_64.zip) (43 MB) | Unzip and open the app |
 
-Os programas não têm assinatura digital paga, por isso o sistema pode exibir um aviso na primeira vez. No Windows,
-clique em **Mais informações** e em **Executar assim mesmo**. No macOS, tente abrir uma vez e depois vá em
-**Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim**. A primeira abertura pode demorar alguns segundos.
-A versão para macOS ainda não foi testada em um Mac. Em Apple Silicon, use a [instalação pelo código](#instalação-pelo-código).
+The programs have no paid digital signature, so the system may show a warning the first time. On Windows, click
+**More info** and then **Run anyway**. On macOS, try to open it once and then go to
+**System Settings → Privacy & Security → Open Anyway**. The first launch may take a few seconds.
+The macOS version has not yet been tested on a Mac. On Apple Silicon, [install from source](#installing-from-source).
 
-## Instalação pelo código
+## Installing from source
 
-Requer Python 3.10 ou mais novo.
+Requires Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/evandrosantos-codes/gerador-laminas-hematologicas.git
@@ -90,73 +91,73 @@ cd gerador-laminas-hematologicas
 pip install -r requirements.txt
 ```
 
-| Dependência | Uso |
+| Dependency | Use |
 |---|---|
-| [NumPy](https://numpy.org) | Sorteios, posições, texturas e composição da imagem |
-| [Pillow](https://python-pillow.org) | Máscaras das células, filtros e gravação dos arquivos |
-| [PySide6](https://doc.qt.io/qtforpython-6/) | Interface gráfica |
+| [NumPy](https://numpy.org) | Random draws, positions, textures and image composition |
+| [Pillow](https://python-pillow.org) | Cell masks, filters and file writing |
+| [PySide6](https://doc.qt.io/qtforpython-6/) | Graphical interface |
 
-## Uso
+## Usage
 
-### Interface gráfica
+### Graphical interface
 
 ```bash
 python main.py
 ```
 
-1. Escolha a condição, o aumento, as dimensões e a quantidade.
-2. Escolha a pasta de saída.
-3. Clique em **Gerar Lâmina**. Cada imagem é salva na pasta e aparece no visor.
+1. Choose the condition, magnification, size and quantity.
+2. Choose the output folder.
+3. Click **Gerar Lâmina** (generate slide). Each image is saved to the folder and shown in the viewer.
 
-| Área | Recursos |
+| Area | Features |
 |---|---|
-| Visualização Atual | Zoom, arraste, barra de escala em µm, tela cheia, lista dos arquivos da pasta de saída, cópia em JPG, exportação em PNG e nova variante com as mesmas opções |
-| Histórico de Lâminas | Lista com filtro, mantida entre as sessões |
-| Estatísticas | Contagem e percentual por tipo de célula, da lâmina atual ou de todo o histórico |
-| Avançado | Densidade, coloração e artefatos |
+| Visualização Atual (current view) | Zoom, pan, µm scale bar, full screen, list of files in the output folder, JPG copy, PNG export and a new variant with the same options |
+| Histórico de Lâminas (history) | Filterable list, kept between sessions |
+| Estatísticas (statistics) | Count and percentage per cell type, for the current slide or the whole history |
+| Avançado (advanced) | Density, staining and artifacts |
 
-![Aba de estatísticas](docs/estatisticas.png)
+![Statistics tab](docs/estatisticas.png)
 
 <details>
-<summary>Atalhos de teclado</summary>
+<summary>Keyboard shortcuts</summary>
 
-| Atalho | Ação |
+| Shortcut | Action |
 |---|---|
-| `Ctrl+G` | Gerar ou parar |
-| `Ctrl+N` | Nova variante |
-| `Ctrl+S` | Salvar uma cópia em JPG |
-| `Ctrl+E` | Exportar em PNG |
-| `Ctrl+O` | Escolher a pasta de saída |
-| `Ctrl+Shift+C` | Copiar a imagem |
-| `F11` | Tela cheia |
-| `F1` | Como usar |
+| `Ctrl+G` | Generate or stop |
+| `Ctrl+N` | New variant |
+| `Ctrl+S` | Save a JPG copy |
+| `Ctrl+E` | Export as PNG |
+| `Ctrl+O` | Choose the output folder |
+| `Ctrl+Shift+C` | Copy the image |
+| `F11` | Full screen |
+| `F1` | How to use |
 
 </details>
 
-### Linha de comando
+### Command line
 
 ```bash
-python main.py --listar                                      # códigos das condições
-python main.py --doenca malaria --qtd 10                     # dez lâminas de malária
-python main.py --doenca todas --saida dataset --seed 1       # uma de cada condição
+python main.py --listar                                      # condition codes
+python main.py --doenca malaria --qtd 10                     # ten malaria slides
+python main.py --doenca todas --saida dataset --seed 1       # one of each condition
 python main.py --doenca normal --coloracao clara --densidade 0.6
 ```
 
-| Opção | Padrão | Descrição |
+| Option | Default | Description |
 |---|---|---|
-| `--doenca` | `normal` | Código da condição ou `todas` |
-| `--qtd` | `1` | Lâminas por condição |
-| `--seed` | aleatória | Seed inicial; as lâminas seguintes somam 1 |
-| `--saida` | `saida` | Pasta de destino |
-| `--aumento` | `100x` | `100x` ou `40x` |
-| `--largura`, `--altura` | `1600`, `1000` | Dimensões em pixels |
-| `--densidade` | `1.0` | Multiplica a densidade de hemácias do perfil (0.5 a 1.4) |
+| `--doenca` | `normal` | Condition code, or `todas` (all) |
+| `--qtd` | `1` | Slides per condition |
+| `--seed` | random | Starting seed; each following slide adds 1 |
+| `--saida` | `saida` | Output folder |
+| `--aumento` | `100x` | `100x` or `40x` |
+| `--largura`, `--altura` | `1600`, `1000` | Width and height in pixels |
+| `--densidade` | `1.0` | Multiplies the profile's red cell density (0.5 to 1.4) |
 | `--coloracao` | `padrão` | `padrão`, `clara`, `intensa`, `rosada`, `azulada` |
 | `--artefatos` | `normal` | `nenhum`, `normal`, `muitos` |
-| `--sem-anotacoes` | desligado | Não grava o arquivo JSON |
-| `--listar` | | Mostra as condições e sai |
+| `--sem-anotacoes` | off | Do not write the JSON file |
+| `--listar` | | Lists the conditions and exits |
 
-### Como biblioteca
+### As a library
 
 ```python
 from laminas import lamina
@@ -164,15 +165,15 @@ from laminas import lamina
 perfis = lamina.carregar_perfis()
 imagem, anotacoes = lamina.gerar("anemia_falciforme", perfis, seed=42)
 
-imagem.save("falciforme.png")
+imagem.save("sickle_cell.png")
 print(anotacoes["contagem"])
 ```
 
-## Saída e anotações
+## Output and annotations
 
-Os arquivos recebem o nome `<condição>_<seed>`. Na interface, desmarque **Nome da condição no arquivo** para usar
-`lamina_<seed>`, útil em provas e avaliações às cegas. A interface grava só o `.jpg`; a linha de comando grava
-também um `.json`:
+Files are named `<condition>_<seed>`. In the interface, untick **Nome da condição no arquivo** (condition name in
+file) to use `lamina_<seed>`, useful for blind exams and assessments. The interface saves only the `.jpg`; the
+command line also saves a `.json`:
 
 ```json
 {
@@ -196,107 +197,107 @@ também um `.json`:
 }
 ```
 
-*Exemplo resumido.* `caixa` traz `[x0, y0, x1, y1]` em pixels, com origem no canto superior esquerdo.
-Células infectadas ou com inclusão têm também o campo `inclusao`. Células rompidas aparecem com o prefixo `artefato_`. Células com 30% ou menos da área
-dentro do campo não são anotadas.
+*Shortened example.* Keys and class names are in Portuguese. `caixa` holds `[x0, y0, x1, y1]` in pixels, with the
+origin at the top left corner. Infected cells or cells with inclusions also have the `inclusao` field. Ruptured
+cells have the `artefato_` prefix. Cells with 30% or less of their area inside the field are not annotated.
 
-## Condições disponíveis
+## Available conditions
 
 <details>
-<summary>Ver as 31 condições</summary>
+<summary>See the 31 conditions</summary>
 
-| Grupo | Condição | Código | Descrição |
+| Group | Condition | Code | Description |
 |---|---|---|---|
-| Normal | Sangue periférico normal | `normal` | Sangue periférico sem alterações morfológicas. |
-| Anemias | Anemia ferropriva | `anemia_ferropriva` | Anemia causada por deficiência de ferro. |
-|  | Anemia megaloblástica | `anemia_megaloblastica` | Anemia devido à deficiência de B12 ou folato. |
-|  | Anemia da doença crônica | `anemia_doenca_cronica` | Anemia associada a inflamação/doença crônica. |
-| Hemoglobinopatias | Anemia falciforme | `anemia_falciforme` | Hemoglobinopatia com hemácias falcizadas e anisopoiquilocitose. |
-|  | Talassemia | `talassemia` | Hemoglobinopatia com microcitose e células-alvo. |
-| Anemias hemolíticas | Esferocitose hereditária | `esferocitose` | Anemia hemolítica hereditária com esferócitos. |
-|  | Eliptocitose hereditária | `eliptocitose` | Anemia hereditária com eliptócitos predominantes. |
-|  | Deficiência de G6PD | `g6pd_heinz` | Células mordidas (bite cells) e em bolha. Corpos de Heinz não aparecem na coloração de Romanowsky: exigem coloração supravital. |
-|  | Anemia hemolítica microangiopática | `microangiopatia` | Esquizócitos, policromasia e plaquetas reduzidas (PTT, SHU, CIVD). |
-| Arranjo das hemácias | Rouleaux eritrocitário | `rouleaux` | Empilhamento de hemácias por aumento de proteínas plasmáticas. |
-|  | Aglutinação eritrocitária | `aglutinacao` | Aglutinação de hemácias por anticorpos (autoimune). |
-| Leucócitos | Neutrofilia | `neutrofilia` | Aumento de neutrófilos, comum em infecções bacterianas. |
-|  | Linfocitose | `linfocitose` | Aumento de linfócitos, típico de infecções virais. |
-|  | Monocitose | `monocitose` | Aumento de monócitos, associado a inflamação crônica. |
-|  | Eosinofilia | `eosinofilia` | Aumento de eosinófilos em alergias e parasitoses. |
-|  | Basofilia | `basofilia` | Aumento de basófilos, pode sugerir neoplasia mieloproliferativa. |
-|  | Leucopenia | `leucopenia` | Redução global de leucócitos no sangue periférico. |
-|  | Sepse (desvio à esquerda) | `sepse` | Bastonetes, granulação tóxica, corpúsculos de Döhle e vacúolos. |
-| Neoplasias | Leucemia aguda (blastos circulantes) | `leucemia_aguda` | Presença de blastos circulantes compatível com leucemia aguda. |
-|  | Mielofibrose | `mielofibrose` | Dacriócitos, precursores mieloides e plaquetas grandes. |
-|  | Síndrome mielodisplásica | `mielodisplasia` | Neutrófilos pseudo-Pelger, macrocitose e citopenias. |
-| Plaquetas | Trombocitopenia | `trombocitopenia` | Redução na contagem de plaquetas, com risco hemorrágico. |
-|  | Trombocitose | `trombocitose` | Aumento na contagem de plaquetas (reacional ou clonal). |
-|  | Macroplaquetas | `macroplaquetas` | Plaquetas aumentadas de tamanho, podendo indicar produção acelerada. |
-| Parasitoses | Malária (Plasmodium spp.) | `malaria` | Parasitemia por Plasmodium com formas intraeritrocitárias. |
-|  | Babesiose | `babesiose` | Infecção por Babesia com formas intraeritrocitárias. |
-|  | Doença de Chagas (fase aguda) | `chagas` | Tripomastigotas de T. cruzi circulantes no plasma (fase aguda). |
-| Outras | Pós-esplenectomia | `pos_esplenectomia` | Howell-Jolly por hipoesplenismo/esplenectomia. |
-|  | Hepatopatia | `hepatopatia` | Células-alvo, acantócitos e macrocitose. |
-|  | Uremia (doença renal) | `uremia` | Equinócitos (hemácias crenadas). |
+| Normal | Normal peripheral blood | `normal` | Peripheral blood with no morphological changes. |
+| Anemias | Iron deficiency anemia | `anemia_ferropriva` | Anemia caused by iron deficiency. |
+|  | Megaloblastic anemia | `anemia_megaloblastica` | Anemia due to B12 or folate deficiency. |
+|  | Anemia of chronic disease | `anemia_doenca_cronica` | Anemia associated with inflammation or chronic disease. |
+| Hemoglobinopathies | Sickle cell anemia | `anemia_falciforme` | Hemoglobinopathy with sickled red cells and anisopoikilocytosis. |
+|  | Thalassemia | `talassemia` | Hemoglobinopathy with microcytosis and target cells. |
+| Hemolytic anemias | Hereditary spherocytosis | `esferocitose` | Hereditary hemolytic anemia with spherocytes. |
+|  | Hereditary elliptocytosis | `eliptocitose` | Hereditary anemia with predominant elliptocytes. |
+|  | G6PD deficiency | `g6pd_heinz` | Bite and blister cells. Heinz bodies do not show with Romanowsky staining: they need supravital staining. |
+|  | Microangiopathic hemolytic anemia | `microangiopatia` | Schistocytes, polychromasia and low platelets (TTP, HUS, DIC). |
+| Red cell arrangement | Rouleaux | `rouleaux` | Stacking of red cells due to increased plasma proteins. |
+|  | Red cell agglutination | `aglutinacao` | Clumping of red cells by antibodies (autoimmune). |
+| White cells | Neutrophilia | `neutrofilia` | Increased neutrophils, common in bacterial infections. |
+|  | Lymphocytosis | `linfocitose` | Increased lymphocytes, typical of viral infections. |
+|  | Monocytosis | `monocitose` | Increased monocytes, associated with chronic inflammation. |
+|  | Eosinophilia | `eosinofilia` | Increased eosinophils in allergies and parasitic infections. |
+|  | Basophilia | `basofilia` | Increased basophils, may suggest myeloproliferative neoplasm. |
+|  | Leukopenia | `leucopenia` | Overall reduction of white cells in peripheral blood. |
+|  | Sepsis (left shift) | `sepse` | Band cells, toxic granulation, Döhle bodies and vacuoles. |
+| Neoplasms | Acute leukemia (circulating blasts) | `leucemia_aguda` | Circulating blasts consistent with acute leukemia. |
+|  | Myelofibrosis | `mielofibrose` | Teardrop cells, myeloid precursors and large platelets. |
+|  | Myelodysplastic syndrome | `mielodisplasia` | Pseudo-Pelger neutrophils, macrocytosis and cytopenias. |
+| Platelets | Thrombocytopenia | `trombocitopenia` | Low platelet count, with bleeding risk. |
+|  | Thrombocytosis | `trombocitose` | High platelet count (reactive or clonal). |
+|  | Macroplatelets | `macroplaquetas` | Enlarged platelets, possibly indicating accelerated production. |
+| Parasitic diseases | Malaria (Plasmodium spp.) | `malaria` | Plasmodium parasitemia with intraerythrocytic forms. |
+|  | Babesiosis | `babesiose` | Babesia infection with intraerythrocytic forms. |
+|  | Chagas disease (acute phase) | `chagas` | T. cruzi trypomastigotes circulating in plasma (acute phase). |
+| Other | Post-splenectomy | `pos_esplenectomia` | Howell-Jolly bodies due to hyposplenism or splenectomy. |
+|  | Liver disease | `hepatopatia` | Target cells, acanthocytes and macrocytosis. |
+|  | Uremia (kidney disease) | `uremia` | Echinocytes (crenated red cells). |
 
 </details>
 
-## Arquitetura
+## Architecture
 
-O motor não depende da interface: a tela e a linha de comando usam as mesmas funções. As características
-de cada condição ficam em um arquivo de dados, separadas do código que desenha.
+The engine does not depend on the interface: the window and the command line use the same functions. The traits
+of each condition are kept in a data file, separate from the drawing code.
 
 ```mermaid
 flowchart TD
-    M[main.py<br/>linha de comando] --> L
-    M -->|sem argumentos| G[gui.py<br/>interface PySide6]
-    G --> V[visor.py<br/>zoom e escala]
-    G --> L[lamina.py<br/>composição e óptica]
-    D[(doencas.json<br/>perfis)] --> L
-    L --> C[celulas.py<br/>desenho das células]
-    L --> S[/Imagem JPG e anotações JSON/]
+    M[main.py<br/>command line] --> L
+    M -->|no arguments| G[gui.py<br/>PySide6 interface]
+    G --> V[visor.py<br/>zoom and scale]
+    G --> L[lamina.py<br/>composition and optics]
+    D[(doencas.json<br/>profiles)] --> L
+    L --> C[celulas.py<br/>cell drawing]
+    L --> S[/JPG image and JSON annotations/]
 ```
 
-| Arquivo | Responsabilidade |
+| File | Responsibility |
 |---|---|
-| `main.py` | Entrada do programa e argumentos da linha de comando |
-| `laminas/lamina.py` | Lê e valida os perfis, posiciona as células, compõe o campo, simula a óptica e grava os arquivos |
-| `laminas/celulas.py` | Desenha hemácias, inclusões, leucócitos, plaquetas e parasitas |
-| `laminas/doencas.json` | Perfis das condições |
-| `laminas/gui.py` | Janela, histórico, estatísticas e geração em segundo plano |
-| `laminas/visor.py` | Visor com zoom e barra de escala |
-| `laminas/estilo.qss`, `laminas/icones/` | Aparência da interface |
-| `construir.py` | Gera o executável do sistema atual |
-| `executaveis/` | Criada por `construir.py`; os programas prontos estão em [Releases](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest) |
-| `tests/` | Testes automáticos do motor e da interface |
-| `docs/` | Imagens desta página |
+| `main.py` | Program entry point and command-line arguments |
+| `laminas/lamina.py` | Reads and validates profiles, places cells, composes the field, simulates optics and writes files |
+| `laminas/celulas.py` | Draws red cells, inclusions, white cells, platelets and parasites |
+| `laminas/doencas.json` | Condition profiles |
+| `laminas/gui.py` | Window, history, statistics and background generation |
+| `laminas/visor.py` | Viewer with zoom and scale bar |
+| `laminas/estilo.qss`, `laminas/icones/` | Interface appearance |
+| `construir.py` | Builds the executable for the current system |
+| `executaveis/` | Created by `construir.py`; ready-made programs are in [Releases](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest) |
+| `tests/` | Automated tests of the engine and interface |
+| `docs/` | Images on this page |
 
-**Decisões de projeto**
+**Design decisions**
 
-- **Medidas em micrômetros.** As células são definidas no tamanho físico e convertidas em pixels só ao desenhar (11,0 px/µm em 100x e 4,6 px/µm em 40x). Por isso a barra de escala corresponde à imagem e os dois aumentos usam o mesmo desenho.
-- **Condições como dados.** Cada perfil informa apenas o que muda em relação ao `normal`. Nomes desconhecidos são recusados na leitura.
-- **Um único gerador aleatório por lâmina.** Todos os sorteios partem da seed, o que torna o resultado reproduzível.
-- **Geração fora da linha principal da interface.** A janela continua respondendo, e uma lâmina em andamento termina antes de o programa fechar.
+- **Measurements in micrometers.** Cells are defined in physical size and converted to pixels only when drawn (11.0 px/µm at 100x and 4.6 px/µm at 40x). So the scale bar matches the image and both magnifications use the same drawing.
+- **Conditions as data.** Each profile states only what differs from `normal`. Unknown names are rejected on load.
+- **A single random generator per slide.** All draws come from the seed, which makes results reproducible.
+- **Generation off the interface's main thread.** The window stays responsive, and a slide in progress finishes before the program closes.
 
-## Como a lâmina é gerada
+## How a slide is generated
 
-1. **Perfil e contagens.** As quantidades do perfil valem para um campo de 1600 × 1000 pixels em 100x e são ajustadas à área pedida.
-2. **Posições.** Os leucócitos reservam espaço primeiro. As hemácias partem de uma grade hexagonal perturbada, com regiões mais cheias e mais vazias, e se afastam até encostar. Cerca de um quinto fica parcialmente sobreposto. Rouleaux e aglutinação substituem parte delas por pilhas ou grupos.
-3. **Hemácias.** Cada uma tem contorno irregular, variação de cor e textura e halo central conforme a palidez do perfil. Células encostadas se achatam no contato e sobreposições escurecem, como na luz transmitida. Cada célula tem também um foco um pouco diferente.
-4. **Leucócitos, plaquetas e parasitas.** Os núcleos recebem cromatina com grumos e membrana, e o citoplasma recebe grânulos quando o tipo celular os tem.
-5. **Coloração.** A opção escolhida altera a densidade óptica de cada canal de cor.
-6. **Óptica e sensor.** São aplicados halo de refração, precipitado de corante, perda de foco nas bordas, contraste local, aberração cromática, vinheta e ruído.
+1. **Profile and counts.** Profile quantities refer to a 1600 × 1000 pixel field at 100x and are scaled to the requested area.
+2. **Positions.** White cells reserve space first. Red cells start from a jittered hexagonal grid, with denser and sparser regions, and move apart until they just touch. About one fifth remains partly overlapped. Rouleaux and agglutination replace some of them with stacks or clumps.
+3. **Red cells.** Each has an irregular outline, color and texture variation and a central pallor according to the profile. Touching cells flatten at the contact and overlaps darken, as in transmitted light. Each cell also has a slightly different focus.
+4. **White cells, platelets and parasites.** Nuclei get clumped chromatin and a membrane, and the cytoplasm gets granules when the cell type has them.
+5. **Staining.** The chosen option changes the optical density of each color channel.
+6. **Optics and sensor.** Refraction halo, stain precipitate, edge defocus, local contrast, chromatic aberration, vignetting and noise are applied.
 
-## Criar ou ajustar uma condição
+## Creating or adjusting a condition
 
-Acrescente um item à lista `diseases` de `laminas/doencas.json`. O bloco `lamina` só precisa do que muda em
-relação ao perfil `normal`:
+Add an item to the `diseases` list in `laminas/doencas.json`. The `lamina` block only needs what differs from the
+`normal` profile:
 
 ```json
 {
-  "code": "minha_condicao",
-  "label": "Minha condição",
-  "notes": "Texto mostrado na interface.",
+  "code": "my_condition",
+  "label": "My condition",
+  "notes": "Text shown in the interface.",
   "lamina": {
     "hemacias": {"normal": 0.8, "codocito": 0.2},
     "diametro": 6.8,
@@ -305,60 +306,61 @@ relação ao perfil `normal`:
 }
 ```
 
-| Parâmetro | Significado |
+| Parameter | Meaning |
 |---|---|
-| `hemacias` | Proporção de cada tipo de hemácia |
-| `diametro`, `cv` | Diâmetro médio (µm) e coeficiente de variação |
-| `palidez` | Fração do raio ocupada pelo halo central |
-| `densidade` | Densidade de hemácias em relação ao normal |
-| `arranjo` | `null`, `"rouleaux"` ou `"aglutinacao"` |
-| `inclusoes` | Fração de hemácias com cada inclusão |
-| `leucocitos`, `n_leucocitos` | Proporção dos tipos e faixa de quantidade por campo |
-| `plaquetas`, `plaqueta_um` | Faixa de quantidade por campo e diâmetro (µm) |
-| `agregados`, `tripanossomas` | Faixa de quantidade por campo |
+| `hemacias` | Proportion of each red cell type |
+| `diametro`, `cv` | Mean diameter (µm) and coefficient of variation |
+| `palidez` | Fraction of the radius taken by the central pallor |
+| `densidade` | Red cell density relative to normal |
+| `arranjo` | `null`, `"rouleaux"` or `"aglutinacao"` |
+| `inclusoes` | Fraction of red cells with each inclusion |
+| `leucocitos`, `n_leucocitos` | Proportion of types and quantity range per field |
+| `plaquetas`, `plaqueta_um` | Quantity range per field and diameter (µm) |
+| `agregados`, `tripanossomas` | Quantity range per field |
 
 <details>
-<summary>Tipos de célula aceitos</summary>
+<summary>Accepted cell types</summary>
 
-- **Hemácias:** `normal`, `esferocito`, `eliptocito`, `ovalocito`, `drepanocito`, `codocito`, `estomatocito`, `dacriocito`, `esquizocito`, `equinocito`, `acantocito`, `mordida`, `bolha`, `policromatica`, `densa`
-- **Leucócitos:** `neutrofilo`, `bastonete`, `hipersegmentado`, `toxico`, `pseudo_pelger`, `eosinofilo`, `basofilo`, `linfocito`, `linfocito_reativo`, `monocito`, `blasto`
-- **Inclusões:** `howell_jolly`, `pontilhado`, `plasmodium_anel`, `plasmodium_trofozoito`, `plasmodium_gametocito`, `babesia`
+- **Red cells:** `normal`, `esferocito`, `eliptocito`, `ovalocito`, `drepanocito`, `codocito`, `estomatocito`, `dacriocito`, `esquizocito`, `equinocito`, `acantocito`, `mordida`, `bolha`, `policromatica`, `densa`
+- **White cells:** `neutrofilo`, `bastonete`, `hipersegmentado`, `toxico`, `pseudo_pelger`, `eosinofilo`, `basofilo`, `linfocito`, `linfocito_reativo`, `monocito`, `blasto`
+- **Inclusions:** `howell_jolly`, `pontilhado`, `plasmodium_anel`, `plasmodium_trofozoito`, `plasmodium_gametocito`, `babesia`
 
 </details>
 
-## Testes
+## Tests
 
 ```bash
 python -m unittest
 ```
 
-Os testes conferem se todas as condições geram imagem, se o achado característico aparece, se a mesma seed
-repete a lâmina, se perfis inválidos são recusados e se a interface gera, salva, exporta e mantém o histórico.
+The tests check that every condition produces an image, that the characteristic finding appears, that the same
+seed repeats the slide, that invalid profiles are rejected and that the interface generates, saves, exports and
+keeps the history.
 
-## Gerar os executáveis
+## Building the executables
 
-No sistema para o qual o programa será gerado:
+On the target system:
 
 ```bash
 pip install -r requirements.txt pyinstaller
 python construir.py
 ```
 
-O resultado fica em `executaveis/`.
+The result is written to `executaveis/`.
 
-## Limitações
+## Limitations
 
-- O realismo foi avaliado apenas por inspeção visual. Não houve comparação quantitativa com lâminas reais nem avaliação por hematologistas.
-- As proporções e contagens são ilustrativas e não substituem valores de referência clínicos.
-- Os perfis mostram quadros típicos. Não representam estágios, associações entre doenças nem variação entre laboratórios.
-- A condição leucemia aguda não separa os subtipos. Alguns blastos têm bastonete de Auer, achado da linhagem mieloide.
-- Corpos de Heinz não são desenhados, pois exigem coloração supravital.
-- Não há evidência de que modelos treinados só com estas imagens funcionem em lâminas reais.
+- Realism was assessed by visual inspection only. There was no quantitative comparison with real slides and no review by hematologists.
+- Proportions and counts are illustrative and do not replace clinical reference values.
+- Profiles show typical pictures. They do not represent stages, associations between diseases or variation between laboratories.
+- The acute leukemia condition does not separate subtypes. Some blasts have Auer rods, a finding of the myeloid lineage.
+- Heinz bodies are not drawn, since they require supravital staining.
+- There is no evidence that models trained only on these images work on real slides.
 
-## Licença
+## License
 
-Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
+Copyright (c) 2026 Evandro Santos. All rights reserved. See the terms in [LICENSE](LICENSE).
 
-Os executáveis gerados a partir desta versão incluem o Qt for Python (PySide6), distribuído sob a LGPL v3. Os publicados antes foram feitos com PyQt6 e seguem a GPL v3.
+Executables built from this version on include Qt for Python (PySide6), distributed under the LGPL v3. Those published earlier were built with PyQt6 and follow the GPL v3.
 
 </div>
