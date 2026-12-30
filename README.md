@@ -72,9 +72,9 @@ Ready-to-use program, no Python needed. Click the file for your system:
 
 | System | File | How to open |
 |---|---|---|
-| Windows 10 or 11 (64-bit) | [GeradorLaminas-Windows.exe](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Windows.exe) (54 MB) | Double click |
-| Linux (64-bit; Ubuntu 22.04, Debian 12 or newer) | [GeradorLaminas-Linux](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Linux) (92 MB) | `chmod +x GeradorLaminas-Linux` then `./GeradorLaminas-Linux` |
-| macOS 11 or newer (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-macOS-x86_64.zip) (43 MB) | Unzip and open the app |
+| Windows 10 or 11 (64-bit) | [GeradorLaminas-Windows.exe](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Windows.exe) (67 MB) | Double click |
+| Linux (64-bit; Ubuntu 22.04, Debian 12 or newer) | [GeradorLaminas-Linux](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-Linux) (102 MB) | `chmod +x GeradorLaminas-Linux` then `./GeradorLaminas-Linux` |
+| macOS 11 or newer (Intel) | [GeradorLaminas-macOS-x86_64.zip](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest/download/GeradorLaminas-macOS-x86_64.zip) (51 MB) | Unzip and open the app |
 
 The programs have no paid digital signature, so the system may show a warning the first time. On Windows, click
 **More info** and then **Run anyway**. On macOS, try to open it once and then go to
