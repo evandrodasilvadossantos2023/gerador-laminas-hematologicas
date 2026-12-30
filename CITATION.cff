@@ -6,7 +6,7 @@ abstract: "Gerador de campos microscópicos sintéticos de esfregaço de sangue 
 authors:
   - family-names: "Santos"
     given-names: "Evandro"
-license: MIT
+license-url: "https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/blob/main/LICENSE"
 version: "2.0.0"
 date-released: "2026-12-28"
 repository-code: "https://github.com/evandrosantos-codes/gerador-laminas-hematologicas"

@@ -1,21 +1,16 @@
-MIT License
+Copyright (c) 2026 Evandro Santos. Todos os direitos reservados.
 
-Copyright (c) 2026 Evandro Santos
+É permitido baixar, compilar e usar este programa gratuitamente para fins
+pessoais, de estudo e de pesquisa, inclusive com modificações para uso próprio.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+A redistribuição, com ou sem modificações, só é permitida quando:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. o autor autorizar previamente por escrito;
+2. este aviso de copyright e estas condições forem mantidos; e
+3. não houver venda nem outro uso comercial.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+O PROGRAMA É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE
+QUALQUER TIPO. O AUTOR NÃO SE RESPONSABILIZA POR DANOS DECORRENTES DO SEU USO.
+
+As bibliotecas de terceiros utilizadas (como o PyQt6, sob GPL v3)
+permanecem sujeitas às suas próprias licenças.

@@ -1,0 +1,16 @@
+name: Anexar executáveis à release v2.0.0
+on:
+  push:
+    paths: [".github/workflows/anexar.yml"]
+permissions:
+  contents: write
+jobs:
+  anexar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v2.0.0 executaveis/* --clobber
+          gh release edit v2.0.0 --notes "Gerador de Lâminas Hematológicas 2.0, desenvolvido por Evandro Santos para fins acadêmicos. Imagens sintéticas: não usar para diagnóstico. Baixe o executável abaixo; instruções no README."
