@@ -1163,7 +1163,7 @@ def prepara(app):
         app.setStyleSheet(f.read())
 
 
-def abrir():
+def abrir(teste=False):
     app = QApplication.instance() or QApplication(sys.argv)
     app.setApplicationName("GeradorLaminas")
     prepara(app)
@@ -1178,4 +1178,6 @@ def abrir():
         janela.showMaximized()
     else:
         janela.show()
+    if teste:
+        QTimer.singleShot(5000, janela.close)
     app.exec()

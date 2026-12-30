@@ -3,5 +3,5 @@
 """Gerador de lâminas hematológicas sintéticas."""
 
 __author__ = "Evandro Santos"
-__version__ = "2.0"
+__version__ = "2.1"
 CREDITO = "Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia)."

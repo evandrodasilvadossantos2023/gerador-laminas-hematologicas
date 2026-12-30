@@ -17,10 +17,10 @@ from laminas import CREDITO, lamina
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    if not argv:
+    if not argv or argv == ["--selftest"]:  # o autoteste abre a janela e fecha
         from laminas import gui
 
-        gui.abrir()
+        gui.abrir(teste=bool(argv))
         return
     ap = argparse.ArgumentParser(description="Lâminas hematológicas sintéticas", epilog=CREDITO)
     ap.add_argument("--doenca", default="normal", help="código da doença ou 'todas'")

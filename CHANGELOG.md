@@ -2,7 +2,7 @@
 
 As versões seguem o formato `vMAIOR.MENOR.CORREÇÃO`.
 
-## Não lançado
+## v2.1.0 - 2026-12-30
 
 - README em inglês e em português.
 - Interface migrada de PyQt6 (GPL v3) para Qt for Python / PySide6 (LGPL v3).
