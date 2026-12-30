@@ -15,8 +15,13 @@ AUMENTOS = {"100x": 11.0, "40x": 4.6}  # pixels por µm
 LIMITES = (400, 4000, 300, 3000)  # largura mín/máx, altura mín/máx
 LIMITES_DENSIDADE = (0.5, 1.4)  # multiplica a densidade do perfil
 # expoente da densidade óptica em cada canal (R, G, B): acima de 1 a célula absorve mais aquela cor
-COLORACOES = {"padrão": (1, 1, 1), "clara": (0.65, 0.65, 0.65), "intensa": (1.35, 1.35, 1.35),
-              "rosada": (0.75, 1.1, 1.15), "azulada": (1.5, 1.1, 0.8)}
+COLORACOES = {
+    "padrão": (1, 1, 1),
+    "clara": (0.65, 0.65, 0.65),
+    "intensa": (1.35, 1.35, 1.35),
+    "rosada": (0.75, 1.1, 1.15),
+    "azulada": (1.5, 1.1, 0.8),
+}
 ARTEFATOS = {"nenhum": 0, "normal": 1, "muitos": 5}  # multiplica os grumos de corante e as células rompidas
 
 
@@ -87,7 +92,7 @@ def _posicoes_hemacias(rng, W, H, p, bloqueios):
             dist = np.hypot(*v.T) + 1e-6
             pts += v / dist[:, None] * np.clip(r + p["diametro"] * 0.46 - dist, 0, None)[:, None] * 0.5
         dif = pts[:, None] - pts[None]
-        dist = np.sqrt((dif ** 2).sum(-1)) + np.eye(len(pts)) * 1e3
+        dist = np.sqrt((dif**2).sum(-1)) + np.eye(len(pts)) * 1e3
         empurra = np.clip(minimo - dist, 0, None) / dist
         pts += (dif * empurra[..., None]).sum(1) * 0.3
     for x, y, r in bloqueios:
@@ -168,8 +173,8 @@ def _microscopio(tela, esc, rng, artefatos=1):
                 tela[y0:y1, x0:x1] += ((95, 55, 115) - tela[y0:y1, x0:x1]) * ponto
     # foco: resolução da luz no centro, um pouco pior nas bordas do campo
     nitida, borrada = _desfoca(tela, 0.09 * esc), _desfoca(tela, 0.22 * esc)
-    yy, xx = np.ogrid[-1:1:H * 1j, -1:1:W * 1j]
-    r2 = ((xx ** 2 + yy ** 2) / 2).astype(np.float32)
+    yy, xx = np.ogrid[-1 : 1 : H * 1j, -1 : 1 : W * 1j]
+    r2 = ((xx**2 + yy**2) / 2).astype(np.float32)
     peso = np.clip(r2 * 1.1 - 0.15 + c.ruido(H, W, 40 * esc, rng) * 0.2, 0, 1)[..., None]
     out = nitida + (borrada - nitida) * peso
     out += (out - _desfoca(out, 0.5 * esc)) * 0.25  # contraste local
@@ -194,8 +199,17 @@ def _microscopio(tela, esc, rng, artefatos=1):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def gerar(codigo, perfis, largura=1600, altura=1000, seed=0, aumento="100x",
-          densidade=1.0, coloracao="padrão", artefatos="normal"):
+def gerar(
+    codigo,
+    perfis,
+    largura=1600,
+    altura=1000,
+    seed=0,
+    aumento="100x",
+    densidade=1.0,
+    coloracao="padrão",
+    artefatos="normal",
+):
     """Devolve (imagem PIL, anotações). Mesmos argumentos geram a mesma lâmina."""
     lmin, lmax, amin, amax = LIMITES
     if not (lmin <= largura <= lmax and amin <= altura <= amax):
@@ -244,8 +258,14 @@ def gerar(codigo, perfis, largura=1600, altura=1000, seed=0, aumento="100x",
     infectadas = {}
     livres = rng.permutation(len(pts))
     for nome, fracao in p["inclusoes"].items():
-        dentro = [i for i in livres if tipos[i] in ("normal", "policromatica") and i not in infectadas
-                  and 0 < pts[i][0] < W and 0 < pts[i][1] < H]
+        dentro = [
+            i
+            for i in livres
+            if tipos[i] in ("normal", "policromatica")
+            and i not in infectadas
+            and 0 < pts[i][0] < W
+            and 0 < pts[i][1] < H
+        ]
         for i in dentro[: max(1, round(fracao * len(pts)))]:
             infectadas[i] = nome
     diam = np.maximum(4.0, rng.normal(p["diametro"], p["diametro"] * p["cv"], len(pts)))
@@ -293,8 +313,7 @@ def gerar(codigo, perfis, largura=1600, altura=1000, seed=0, aumento="100x",
         pos = _livre(rng, W, H, 6.0, ocupados)
         for _ in range(int(rng.integers(7, 18)) if pos else 0):
             x, y = rng.normal(pos, 2.0)
-            anota("plaqueta_agregada",
-                  _aplica(tela, c.plaqueta(x, y, rng.uniform(1.8, 3.2), esc, rng), True))
+            anota("plaqueta_agregada", _aplica(tela, c.plaqueta(x, y, rng.uniform(1.8, 3.2), esc, rng), True))
 
     # células rompidas pelo esfregaço: raras (cerca de um campo em sete, em cada tipo)
     for tipo in ("sombra_nuclear", "hemacia_rompida"):
@@ -324,12 +343,21 @@ def gerar(codigo, perfis, largura=1600, altura=1000, seed=0, aumento="100x",
         if "inclusao" in item:
             inclusoes[item["inclusao"]] = inclusoes.get(item["inclusao"], 0) + 1
     anotacoes = {
-        "doenca": codigo, "seed": seed, "aumento": aumento, "pixels_por_um": esc,
-        "largura": largura, "altura": altura,
-        "densidade": densidade, "coloracao": coloracao, "artefatos": artefatos,
-        "sintetica": True, "desenvolvedor": "Evandro Santos",
+        "doenca": codigo,
+        "seed": seed,
+        "aumento": aumento,
+        "pixels_por_um": esc,
+        "largura": largura,
+        "altura": altura,
+        "densidade": densidade,
+        "coloracao": coloracao,
+        "artefatos": artefatos,
+        "sintetica": True,
+        "desenvolvedor": "Evandro Santos",
         "finalidade": "acadêmica",
-        "contagem": contagem, "inclusoes": inclusoes, "celulas": celulas_,
+        "contagem": contagem,
+        "inclusoes": inclusoes,
+        "celulas": celulas_,
     }
     return img, anotacoes
 

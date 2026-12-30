@@ -116,9 +116,23 @@ def _espalha(rng, cx, cy, r, n, raio_min, raio_max):
     return list(zip(cx + d * np.cos(t), cy + d * np.sin(t), rng.uniform(raio_min, raio_max, n)))
 
 
-HEMACIAS = ("normal", "esferocito", "eliptocito", "ovalocito", "drepanocito", "codocito",
-            "estomatocito", "dacriocito", "esquizocito", "equinocito", "acantocito",
-            "mordida", "bolha", "policromatica", "densa")
+HEMACIAS = (
+    "normal",
+    "esferocito",
+    "eliptocito",
+    "ovalocito",
+    "drepanocito",
+    "codocito",
+    "estomatocito",
+    "dacriocito",
+    "esquizocito",
+    "equinocito",
+    "acantocito",
+    "mordida",
+    "bolha",
+    "policromatica",
+    "densa",
+)
 
 
 def achata(pts, cx, cy, vizinhos):
@@ -140,7 +154,12 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
         ang = arraste + rng.normal(0, 0.6)
     estica = abs(rng.normal(0, 0.06))  # tração do esfregaço: poucas ficam bem ovais
     a, b = r * (1.01 + estica), r * (0.99 - estica)
-    corpo, borda, raio, irregular = HEMACIA, HEMACIA_BORDA, None, 0.034 if rng.random() > 0.1 else 0.06  # algumas bem deformadas
+    corpo, borda, raio, irregular = (
+        HEMACIA,
+        HEMACIA_BORDA,
+        None,
+        0.034 if rng.random() > 0.1 else 0.06,
+    )  # algumas bem deformadas
     forca = 0.95  # intensidade do halo central
 
     if tipo == "esferocito":
@@ -156,7 +175,7 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
         a, b, corpo, borda, forca = a * 1.08, b * 1.08, (187, 133, 149), (168, 113, 137), 0.4
     elif tipo == "dacriocito":
         a = b = r * 0.82
-        raio = lambda t: 1 + 1.25 * np.exp(-(np.angle(np.exp(1j * t)) / 0.3) ** 2)
+        raio = lambda t: 1 + 1.25 * np.exp(-((np.angle(np.exp(1j * t)) / 0.3) ** 2))
     elif tipo == "equinocito":
         a = b = r * 0.93
         n = int(rng.integers(12, 17))
@@ -164,9 +183,11 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
         forca = 0.6
     elif tipo == "acantocito":
         a = b = r * 0.82
-        esp = [(rng.uniform(-3.14, 3.14), rng.uniform(0.2, 0.45), rng.uniform(0.07, 0.12))
-               for _ in range(rng.integers(5, 10))]
-        raio = lambda t: 1 + sum(h * np.exp(-(np.angle(np.exp(1j * (t - p))) / w) ** 2) for p, h, w in esp)
+        esp = [
+            (rng.uniform(-3.14, 3.14), rng.uniform(0.2, 0.45), rng.uniform(0.07, 0.12))
+            for _ in range(rng.integers(5, 10))
+        ]
+        raio = lambda t: 1 + sum(h * np.exp(-((np.angle(np.exp(1j * (t - p))) / w) ** 2)) for p, h, w in esp)
         forca, corpo = 0.25, (190, 105, 118)
 
     rec = Recorte(cx, cy, r * 2.3, esc)
@@ -177,8 +198,12 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
         if rng.random() < 0.22:  # em barco: mais larga, quase reta, com as duas pontas
             L, curva, largura, ponta = d * rng.uniform(1.25, 1.5), rng.uniform(0.25, 0.7), rng.uniform(0.4, 0.5), 0.9
         else:  # foice clássica: ponta alta afina mais as extremidades
-            L, curva, largura, ponta = d * rng.uniform(1.45, 1.9), rng.uniform(0.7, 2.6), rng.uniform(0.25, 0.38), \
-                rng.uniform(1.0, 1.5)
+            L, curva, largura, ponta = (
+                d * rng.uniform(1.45, 1.9),
+                rng.uniform(0.7, 2.6),
+                rng.uniform(0.25, 0.38),
+                rng.uniform(1.0, 1.5),
+            )
         m = rec.mascara([fita(cx, cy, L / curva, ang, curva, d * largura, ponta)])
         cor = mistura((174, 92, 112), (200, 126, 132), rec.textura(1.5, rng) * 0.6 + 0.5)
         rec.pinta(m, cor + (rec.textura(0.28, rng) * 9)[..., None], 0.95)
@@ -196,8 +221,14 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
                 p = contorno(0, 0, r * 0.8, r * 0.72, 0, rng, 0.05, lambda t: 1 + 0.24 * np.cos(3 * t))
             p = p @ np.array([[c, s], [-s, c]]) + (cx, cy)
         m = arredonda(rec.mascara([p]), 0.3 * esc)
-        miolo = suave(0.5, 1.0, np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(
-            ImageFilter.GaussianBlur(0.7 * esc)), np.float32) / 255)  # borda mais corada que o centro
+        miolo = suave(
+            0.5,
+            1.0,
+            np.asarray(
+                Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * esc)), np.float32
+            )
+            / 255,
+        )  # borda mais corada que o centro
         cor = mistura((176, 96, 114), (202, 134, 138), miolo)
         rec.pinta(m, cor + (rec.textura(1.3, rng) * 6 + rec.textura(0.28, rng) * 9)[..., None], 0.96)
         return rec
@@ -210,8 +241,11 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
         m = arredonda(m, 0.22 * esc, rec.textura(1.1, rng) * 0.16)  # membrana ondulada, mas sem quinas
     if tipo in ("mordida", "bolha"):
         bx, by = cx + 0.95 * r * np.cos(ang), cy + 0.95 * r * np.sin(ang)
-        furo = rec.mascara(pontos=[(bx, by, r * 0.45)] if tipo == "mordida" else
-                           [(cx + 0.55 * r * np.cos(ang), cy + 0.55 * r * np.sin(ang), r * 0.33)])
+        furo = rec.mascara(
+            pontos=[(bx, by, r * 0.45)]
+            if tipo == "mordida"
+            else [(cx + 0.55 * r * np.cos(ang), cy + 0.55 * r * np.sin(ang), r * 0.33)]
+        )
         if tipo == "mordida":
             m = m * (1 - furo)
 
@@ -241,8 +275,14 @@ def hemacia(tipo, cx, cy, d, esc, rng, palidez=0.36, vizinhos=(), arraste=None):
     return rec
 
 
-INCLUSOES = ("howell_jolly", "pontilhado", "plasmodium_anel", "plasmodium_trofozoito",
-             "plasmodium_gametocito", "babesia")
+INCLUSOES = (
+    "howell_jolly",
+    "pontilhado",
+    "plasmodium_anel",
+    "plasmodium_trofozoito",
+    "plasmodium_gametocito",
+    "babesia",
+)
 
 
 def inclui(rec, tipo, d, rng):
@@ -262,11 +302,30 @@ def inclui(rec, tipo, d, rng):
         dentro = rec.mascara([contorno(px - dx, py - dy, ra * 0.76, rb * 0.74, ang, rng, 0.07)])
         rec.pinta(np.clip(fora - dentro, 0, 1), (112, 100, 162), 0.8)
         for dt in (0, 0.9)[: 1 + (rng.random() < 0.15)]:  # às vezes há dois pontos de cromatina
-            rec.pinta(rec.mascara([contorno(px + ra * 0.92 * np.cos(t + dt), py + rb * 0.92 * np.sin(t + dt),
-                                            rng.uniform(0.28, 0.42), 0.26, t, rng, 0.08)]), (122, 34, 104), 0.95)
+            rec.pinta(
+                rec.mascara(
+                    [
+                        contorno(
+                            px + ra * 0.92 * np.cos(t + dt),
+                            py + rb * 0.92 * np.sin(t + dt),
+                            rng.uniform(0.28, 0.42),
+                            0.26,
+                            t,
+                            rng,
+                            0.08,
+                        )
+                    ]
+                ),
+                (122, 34, 104),
+                0.95,
+            )
     elif tipo == "plasmodium_trofozoito":
         m = rec.mascara([contorno(px, py, r * 0.55, r * 0.42, rng.uniform(0, 3), rng, 0.2)])
-        rec.pinta(arredonda(m, 0.2 * rec.esc), mistura((150, 132, 178), (122, 104, 164), rec.textura(0.7, rng) * 0.5 + 0.5), 0.75)
+        rec.pinta(
+            arredonda(m, 0.2 * rec.esc),
+            mistura((150, 132, 178), (122, 104, 164), rec.textura(0.7, rng) * 0.5 + 0.5),
+            0.75,
+        )
         rec.pinta(rec.mascara(pontos=[(px + 0.5, py, 0.55)]), (120, 32, 108))
         rec.pinta(rec.mascara(pontos=_espalha(rng, px, py, r * 0.3, 8, 0.12, 0.22)), (130, 100, 60))
     elif tipo == "plasmodium_gametocito":
@@ -280,13 +339,43 @@ def inclui(rec, tipo, d, rng):
             t = base + i * (6.283 / k if k == 4 else rng.uniform(0.7, 1.3)) + rng.normal(0, 0.3 if k == 4 else 0.2)
             a, longe = rng.uniform(0.58, 0.92), rng.uniform(0.62, 0.95)
             # gota: ponta fina para o centro do grupo, extremidade larga com a cromatina para fora
-            m = rec.mascara([contorno(px + longe * np.cos(t), py + longe * np.sin(t), a, a * rng.uniform(0.36, 0.52), t,
-                                      rng, 0.05, lambda v: 0.8 + 0.2 * np.cos(v))])
+            m = rec.mascara(
+                [
+                    contorno(
+                        px + longe * np.cos(t),
+                        py + longe * np.sin(t),
+                        a,
+                        a * rng.uniform(0.36, 0.52),
+                        t,
+                        rng,
+                        0.05,
+                        lambda v: 0.8 + 0.2 * np.cos(v),
+                    )
+                ]
+            )
             m = arredonda(m, 0.08 * rec.esc)
-            rec.pinta(m, mistura((140, 108, 164), (106, 76, 146), rec.textura(0.4, rng) * 0.5 + 0.5), rng.uniform(0.55, 0.92))
+            rec.pinta(
+                m, mistura((140, 108, 164), (106, 76, 146), rec.textura(0.4, rng) * 0.5 + 0.5), rng.uniform(0.55, 0.92)
+            )
             fora = longe + a * 0.45
-            rec.pinta(rec.mascara([contorno(px + fora * np.cos(t), py + fora * np.sin(t), rng.uniform(0.2, 0.29),
-                                            rng.uniform(0.15, 0.22), t + 1.57, rng, 0.1)]) * m, (108, 38, 108), 0.88)
+            rec.pinta(
+                rec.mascara(
+                    [
+                        contorno(
+                            px + fora * np.cos(t),
+                            py + fora * np.sin(t),
+                            rng.uniform(0.2, 0.29),
+                            rng.uniform(0.15, 0.22),
+                            t + 1.57,
+                            rng,
+                            0.1,
+                        )
+                    ]
+                )
+                * m,
+                (108, 38, 108),
+                0.88,
+            )
     else:
         raise ValueError(f"inclusão desconhecida: {tipo}")
     return rec
@@ -296,8 +385,10 @@ def inclui(rec, tipo, d, rng):
 def sombra_nuclear(cx, cy, esc, rng, arraste):
     """Célula rompida no esfregaço: resto de núcleo pálido, borrado e puxado na direção do arraste."""
     rec = Recorte(cx, cy, 9, esc)
-    polis = [contorno(cx + x, cy + y, rng.uniform(2.2, 4.2), rng.uniform(1.4, 2.8), arraste + rng.normal(0, 0.3), rng, 0.2)
-             for x, y in rng.normal(0, 1.3, (4, 2))]
+    polis = [
+        contorno(cx + x, cy + y, rng.uniform(2.2, 4.2), rng.uniform(1.4, 2.8), arraste + rng.normal(0, 0.3), rng, 0.2)
+        for x, y in rng.normal(0, 1.3, (4, 2))
+    ]
     m = arredonda(rec.mascara(polis), 0.9 * esc, rec.textura(1.6, rng) * 0.45)
     cor = mistura((196, 160, 200), (150, 108, 172), rec.textura(1.3, rng) * 0.5 + 0.5)
     rec.pinta(m * (0.75 + 0.25 * np.clip(rec.textura(0.8, rng), -1, 1)), cor, 0.7)
@@ -309,12 +400,16 @@ def plaqueta(cx, cy, d, esc, rng):
     ang = rng.uniform(0, 6.283)
     k = rng.uniform(0.5, 0.98)  # de alongada a redonda
     m = rec.mascara([contorno(cx, cy, d / 2, d / 2 * k, ang, rng, rng.uniform(0.05, 0.17))])
-    finos = [((cx, cy), (cx + d * 0.62 * np.cos(t), cy + d * 0.62 * np.sin(t)), 0.2)
-             for t in rng.uniform(0, 6.283, rng.choice([0, 0, 0, 1, 2, 3]))]  # pseudópodes
+    finos = [
+        ((cx, cy), (cx + d * 0.62 * np.cos(t), cy + d * 0.62 * np.sin(t)), 0.2)
+        for t in rng.uniform(0, 6.283, rng.choice([0, 0, 0, 1, 2, 3]))
+    ]  # pseudópodes
     m = arredonda(np.maximum(m, rec.mascara(linhas=finos) * 0.7), 0.13 * esc)
     # hialômero pálido na borda e granulômero arroxeado, sem limite nítido, no centro
     ox, oy = rng.normal(0, 0.06 * d, 2)
-    centro = 1 - suave(0.25, 1.0, np.hypot(rec.X - ox, rec.Y - oy) / (d / 2 * (0.5 + 0.5 * k)) + rec.textura(0.7, rng) * 0.25)
+    centro = 1 - suave(
+        0.25, 1.0, np.hypot(rec.X - ox, rec.Y - oy) / (d / 2 * (0.5 + 0.5 * k)) + rec.textura(0.7, rng) * 0.25
+    )
     cor = mistura((201, 180, 206), (152, 108, 166), centro * rng.uniform(0.6, 1.0))
     rec.pinta(m, cor + rec.textura(0.25, rng)[..., None] * 9, 0.88)
     graos = _espalha(rng, cx + ox, cy + oy, d * 0.34, int(rng.uniform(5, 9) * d), 0.06, 0.15)
@@ -335,7 +430,14 @@ def tripanossoma(cx, cy, esc, rng):
     rec.pinta(rec.mascara(linhas=[(onda[i], onda[i + 1], 0.22) for i in range(4, 51)]), (105, 62, 140))
     corpo = mistura((150, 130, 184), (108, 86, 156), rec.textura(0.9, rng) * 0.6 + 0.5)
     meio = ini + curva * 0.43  # centro do corpo, que é mais curto que o flagelo
-    rec.pinta(arredonda(rec.mascara([fita(o[0] + R * np.cos(meio), o[1] + R * np.sin(meio), R, ini, curva * 0.86, 2.0, 0.55)]), 0.2 * esc), corpo, 0.92)
+    rec.pinta(
+        arredonda(
+            rec.mascara([fita(o[0] + R * np.cos(meio), o[1] + R * np.sin(meio), R, ini, curva * 0.86, 2.0, 0.55)]),
+            0.2 * esc,
+        ),
+        corpo,
+        0.92,
+    )
     flag = o + R * np.stack([np.cos(a[46:]), np.sin(a[46:])], 1)
     rec.pinta(rec.mascara(linhas=[(flag[i], flag[i + 1], 0.22) for i in range(len(flag) - 1)]), (105, 62, 140))
     rec.pinta(rec.mascara(pontos=[(*eixo[7], 0.48)]), (60, 14, 78))  # cinetoplasto
@@ -346,10 +448,17 @@ def tripanossoma(cx, cy, esc, rng):
 # ---------------------------------------------------------------- leucócitos
 # tipo: (diâmetro mínimo, máximo) em µm
 LEUCOCITOS = {
-    "neutrofilo": (12, 14), "bastonete": (12, 14), "hipersegmentado": (13.5, 16),
-    "toxico": (12, 14.5), "pseudo_pelger": (11.5, 13.5), "eosinofilo": (13, 15),
-    "basofilo": (11, 13), "linfocito": (8, 10), "linfocito_reativo": (13, 16.5),
-    "monocito": (15, 18), "blasto": (11.5, 19),
+    "neutrofilo": (12, 14),
+    "bastonete": (12, 14),
+    "hipersegmentado": (13.5, 16),
+    "toxico": (12, 14.5),
+    "pseudo_pelger": (11.5, 13.5),
+    "eosinofilo": (13, 15),
+    "basofilo": (11, 13),
+    "linfocito": (8, 10),
+    "linfocito_reativo": (13, 16.5),
+    "monocito": (15, 18),
+    "blasto": (11.5, 19),
 }
 
 
@@ -375,8 +484,17 @@ def _lobos(rec, rng, R, n, tam, filamento=0.3):
         d = R * (rng.uniform(0.38, 0.54) if n < 5 else rng.uniform(0.4, 0.5) + 0.14 * (i % 2))
         x, y = rec.cx + d * np.cos(t), rec.cy + d * np.sin(t)
         centros.append((x, y))
-        polis.append(contorno(x, y, R * tam * rng.uniform(0.85, 1.2), R * tam * rng.uniform(0.68, 0.95),
-                              t + 1.57 + rng.normal(0, 0.4), rng, 0.08))
+        polis.append(
+            contorno(
+                x,
+                y,
+                R * tam * rng.uniform(0.85, 1.2),
+                R * tam * rng.uniform(0.68, 0.95),
+                t + 1.57 + rng.normal(0, 0.4),
+                rng,
+                0.08,
+            )
+        )
     lobos = arredonda(rec.mascara(polis), (0.4 if n < 5 else 0.2) * rec.esc)
     return np.maximum(lobos, rec.mascara(linhas=[(centros[i], centros[i + 1], filamento) for i in range(n - 1)]))
 
@@ -389,7 +507,7 @@ def leucocito(tipo, cx, cy, d, esc, rng):
     # blasto: raio maior desfaz as facetas e deixa só ondulações largas
     raio, ruga = (1.0, 0.05) if tipo == "blasto" else (0.3, 0.2)
     celula = arredonda(celula, raio * esc, rec.textura(1.5, rng) * ruga)
-    rho = np.sqrt(rec.X ** 2 + rec.Y ** 2) / R
+    rho = np.sqrt(rec.X**2 + rec.Y**2) / R
     citoplasma = {
         "linfocito": ((188, 196, 220), (156, 170, 208)),
         "linfocito_reativo": ((200, 205, 226), (146, 160, 204)),
@@ -416,13 +534,29 @@ def leucocito(tipo, cx, cy, d, esc, rng):
         if tipo == "toxico":
             graos(int(3 * R * R), 0.17, 0.3, (98, 58, 128), 0.9)
             t = rng.uniform(0, 6.3)  # corpúsculo de Döhle na periferia
-            m = rec.mascara([contorno(cx + 0.75 * R * np.cos(t), cy + 0.75 * R * np.sin(t), 1.0, 0.65, t + 1.57, rng, 0.15)])
+            m = rec.mascara(
+                [contorno(cx + 0.75 * R * np.cos(t), cy + 0.75 * R * np.sin(t), 1.0, 0.65, t + 1.57, rng, 0.15)]
+            )
             rec.pinta(m * celula, (150, 164, 212), 0.85)
             for x, y, r in _espalha(rng, cx, cy, R * 0.7, int(rng.integers(2, 6)), 0.35, 0.7):
                 rec.pinta(rec.mascara(pontos=[(x, y, r)]), (232, 224, 230), 0.9)
         if tipo == "bastonete":
-            nuc = arredonda(rec.mascara([fita(cx, cy, R * rng.uniform(0.42, 0.52), rng.uniform(0, 6.3),
-                                              rng.uniform(2.9, 4.2), R * rng.uniform(0.36, 0.46), 0.25)]), 0.5 * esc)
+            nuc = arredonda(
+                rec.mascara(
+                    [
+                        fita(
+                            cx,
+                            cy,
+                            R * rng.uniform(0.42, 0.52),
+                            rng.uniform(0, 6.3),
+                            rng.uniform(2.9, 4.2),
+                            R * rng.uniform(0.36, 0.46),
+                            0.25,
+                        )
+                    ]
+                ),
+                0.5 * esc,
+            )
         elif tipo == "hipersegmentado":
             nuc = _lobos(rec, rng, R, int(rng.choice([5, 6, 7], p=[0.45, 0.4, 0.15])), 0.21, 0.34)
         elif tipo == "pseudo_pelger":
@@ -435,8 +569,14 @@ def leucocito(tipo, cx, cy, d, esc, rng):
         # grânulos miúdos em camadas, cada uma com seu tom: encostam e se cobrem, sem formar mosaico
         for cor_g in ((196, 104, 98), (214, 128, 108), (205, 114, 98), (226, 150, 124)):
             graos(int(3.2 * R * R), 0.2, 0.34, cor_g, 0.62, 0.95)
-        _nucleo(rec, _lobos(rec, rng, R, 2 if rng.random() < 0.85 else 3, 0.34) * celula, rng,
-                (140, 92, 158), (74, 38, 110), 1.2)
+        _nucleo(
+            rec,
+            _lobos(rec, rng, R, 2 if rng.random() < 0.85 else 3, 0.34) * celula,
+            rng,
+            (140, 92, 158),
+            (74, 38, 110),
+            1.2,
+        )
         graos(int(0.5 * R * R), 0.2, 0.32, (210, 126, 112), 0.4)  # alguns ficam por cima do núcleo
     elif tipo == "basofilo":
         _nucleo(rec, _lobos(rec, rng, R, 3, 0.36, 1.2) * celula, rng, (128, 86, 152), (88, 52, 126), 1.3)
@@ -447,8 +587,15 @@ def leucocito(tipo, cx, cy, d, esc, rng):
     elif tipo == "linfocito":
         k, t = rng.uniform(0.78, 0.86), rng.uniform(0, 6.3)
         x, y = cx + (1 - k) * R * 0.8 * np.cos(t), cy + (1 - k) * R * 0.8 * np.sin(t)
-        _nucleo(rec, rec.mascara([contorno(x, y, R * k, R * k * 0.95, t, rng, 0.025)]) * celula,
-                rng, (112, 68, 144), (54, 24, 96), 1.6, 1.4)
+        _nucleo(
+            rec,
+            rec.mascara([contorno(x, y, R * k, R * k * 0.95, t, rng, 0.025)]) * celula,
+            rng,
+            (112, 68, 144),
+            (54, 24, 96),
+            1.6,
+            1.4,
+        )
         if rng.random() < 0.3:
             graos(int(rng.integers(2, 7)), 0.14, 0.25, (110, 44, 122), 0.9)
     elif tipo == "linfocito_reativo":
@@ -463,8 +610,15 @@ def leucocito(tipo, cx, cy, d, esc, rng):
             rec.pinta(rec.mascara(pontos=[(x, y, r)]) * celula, (224, 221, 228), 0.6)
         nuc = rec.mascara([fita(cx, cy, R * 0.42, rng.uniform(0, 6.3), rng.uniform(2.3, 3.6), R * 0.82, 0.32)])
         # deforma com ruído para dar dobras ao núcleo
-        nuc = suave(0.42, 0.58, np.asarray(Image.fromarray((nuc * 255).astype(np.uint8)).filter(
-            ImageFilter.GaussianBlur(0.7 * esc)), np.float32) / 255 + rec.textura(2.6, rng) * 0.2)
+        nuc = suave(
+            0.42,
+            0.58,
+            np.asarray(
+                Image.fromarray((nuc * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7 * esc)), np.float32
+            )
+            / 255
+            + rec.textura(2.6, rng) * 0.2,
+        )
         _nucleo(rec, nuc * celula, rng, (166, 130, 184), (110, 74, 148), 0.8, 1.1)
     elif tipo == "blasto":
         t = rng.uniform(0, 6.3)
@@ -474,13 +628,24 @@ def leucocito(tipo, cx, cy, d, esc, rng):
         nuc = rec.mascara([contorno(x, y, R * k, R * k * rng.uniform(0.82, 0.98), rng.uniform(0, 3), rng, 0.07)])
         if rng.random() < 0.35:  # núcleo chanfrado ou dobrado
             v, prof = t + 3.14 + rng.normal(0, 0.5), k * rng.uniform(0.85, 1.1)
-            nuc *= 1 - rec.mascara([contorno(x + prof * R * np.cos(v), y + prof * R * np.sin(v), R * rng.uniform(0.2, 0.42),
-                                             R * rng.uniform(0.12, 0.2), v, rng, 0.1)])
+            nuc *= 1 - rec.mascara(
+                [
+                    contorno(
+                        x + prof * R * np.cos(v),
+                        y + prof * R * np.sin(v),
+                        R * rng.uniform(0.2, 0.42),
+                        R * rng.uniform(0.12, 0.2),
+                        v,
+                        rng,
+                        0.1,
+                    )
+                ]
+            )
         nuc = arredonda(nuc, 0.6 * esc) * celula
         _nucleo(rec, nuc, rng, (162, 118, 182), (120, 75, 152), 0.42, 0.9)
         for nx, ny, r in _espalha(rng, x, y, R * 0.45, int(rng.integers(1, 4)), R * 0.11, R * 0.17):
             dist = np.hypot(rec.X + cx - nx, rec.Y + cy - ny) / r + rec.textura(1.2, rng) * 0.25
-            rec.pinta(np.exp(-((dist - 1.05) / 0.25) ** 2), (112, 70, 148), 0.45)  # cromatina condensada em volta
+            rec.pinta(np.exp(-(((dist - 1.05) / 0.25) ** 2)), (112, 70, 148), 0.45)  # cromatina condensada em volta
             rec.pinta((1 - suave(0.5, 1.1, dist)) * nuc, (184, 164, 210), 0.8)
         if rng.random() < 0.2:  # vacúolos pequenos
             for vx, vy, r in _espalha(rng, cx, cy, R * 0.88, int(rng.integers(3, 9)), 0.22, 0.5):
@@ -490,7 +655,9 @@ def leucocito(tipo, cx, cy, d, esc, rng):
             ax, ay = cx + 0.8 * R * np.cos(v), cy + 0.8 * R * np.sin(v)
             meio = rng.uniform(1.1, 1.8)
             dx, dy = meio * np.cos(v + giro), meio * np.sin(v + giro)
-            rec.pinta(rec.mascara(linhas=[((ax - dx, ay - dy), (ax + dx, ay + dy), 0.24)]) * celula, (146, 52, 112), 0.8)
+            rec.pinta(
+                rec.mascara(linhas=[((ax - dx, ay - dy), (ax + dx, ay + dy), 0.24)]) * celula, (146, 52, 112), 0.8
+            )
     else:
         raise ValueError(f"leucócito desconhecido: {tipo}")
     return desfoca(rec, rng.uniform(0.06, 0.13))

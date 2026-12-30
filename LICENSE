@@ -12,5 +12,5 @@ A redistribuição, com ou sem modificações, só é permitida quando:
 O PROGRAMA É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE
 QUALQUER TIPO. O AUTOR NÃO SE RESPONSABILIZA POR DANOS DECORRENTES DO SEU USO.
 
-As bibliotecas de terceiros utilizadas (como o PyQt6, sob GPL v3)
+As bibliotecas de terceiros utilizadas (como o Qt for Python, sob LGPL v3)
 permanecem sujeitas às suas próprias licenças.

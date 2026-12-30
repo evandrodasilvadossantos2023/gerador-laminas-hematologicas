@@ -2,10 +2,10 @@
 # Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia).
 """Gerador de lâminas hematológicas sintéticas.
 
-    python main.py                                   abre a interface
-    python main.py --doenca malaria --qtd 10         gera pela linha de comando
-    python main.py --doenca todas --saida dataset    uma de cada doença
-    python main.py --listar
+python main.py                                   abre a interface
+python main.py --doenca malaria --qtd 10         gera pela linha de comando
+python main.py --doenca todas --saida dataset    uma de cada doença
+python main.py --listar
 """
 
 import argparse
@@ -19,6 +19,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
         from laminas import gui
+
         gui.abrir()
         return
     ap = argparse.ArgumentParser(description="Lâminas hematológicas sintéticas", epilog=CREDITO)
@@ -49,9 +50,21 @@ def main(argv=None):
     for cod in perfis if a.doenca == "todas" else [a.doenca]:
         for i in range(a.qtd):
             try:
-                print(lamina.salvar(a.saida, cod, perfis, anotar=not a.sem_anotacoes, seed=seed + i,
-                                    largura=a.largura, altura=a.altura, aumento=a.aumento, densidade=a.densidade,
-                                    coloracao=a.coloracao, artefatos=a.artefatos)[0])
+                print(
+                    lamina.salvar(
+                        a.saida,
+                        cod,
+                        perfis,
+                        anotar=not a.sem_anotacoes,
+                        seed=seed + i,
+                        largura=a.largura,
+                        altura=a.altura,
+                        aumento=a.aumento,
+                        densidade=a.densidade,
+                        coloracao=a.coloracao,
+                        artefatos=a.artefatos,
+                    )[0]
+                )
             except ValueError as erro:
                 ap.error(str(erro))
 

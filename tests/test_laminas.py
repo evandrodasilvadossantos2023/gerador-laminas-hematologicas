@@ -9,8 +9,8 @@ import unittest
 
 import numpy as np
 
-from laminas import lamina
 import main
+from laminas import lamina
 
 PERFIS = lamina.carregar_perfis()
 PEQUENA = dict(largura=800, altura=500)
@@ -35,12 +35,18 @@ class Testes(unittest.TestCase):
     def test_achado_caracteristico_presente(self):
         """Cada doença precisa mostrar o que a define."""
         esperado = {
-            "anemia_falciforme": "hemacia_drepanocito", "esferocitose": "hemacia_esferocito",
-            "eliptocitose": "hemacia_eliptocito", "microangiopatia": "hemacia_esquizocito",
-            "uremia": "hemacia_equinocito", "leucemia_aguda": "leucocito_blasto",
-            "eosinofilia": "leucocito_eosinofilo", "basofilia": "leucocito_basofilo",
-            "mielodisplasia": "leucocito_pseudo_pelger", "chagas": "parasita_trypanosoma",
-            "trombocitose": "plaqueta_agregada", "anemia_megaloblastica": "leucocito_hipersegmentado",
+            "anemia_falciforme": "hemacia_drepanocito",
+            "esferocitose": "hemacia_esferocito",
+            "eliptocitose": "hemacia_eliptocito",
+            "microangiopatia": "hemacia_esquizocito",
+            "uremia": "hemacia_equinocito",
+            "leucemia_aguda": "leucocito_blasto",
+            "eosinofilia": "leucocito_eosinofilo",
+            "basofilia": "leucocito_basofilo",
+            "mielodisplasia": "leucocito_pseudo_pelger",
+            "chagas": "parasita_trypanosoma",
+            "trombocitose": "plaqueta_agregada",
+            "anemia_megaloblastica": "leucocito_hipersegmentado",
         }
         for cod, classe in esperado.items():
             with self.subTest(cod):
@@ -52,16 +58,27 @@ class Testes(unittest.TestCase):
 
     def test_quantidades_seguem_o_perfil(self):
         def media(cod, prefixo):
-            return np.mean([sum(v for k, v in lamina.gerar(cod, PERFIS, seed=s)[1]["contagem"].items()
-                                if k.startswith(prefixo)) for s in range(3)])
+            return np.mean(
+                [
+                    sum(v for k, v in lamina.gerar(cod, PERFIS, seed=s)[1]["contagem"].items() if k.startswith(prefixo))
+                    for s in range(3)
+                ]
+            )
+
         self.assertLess(media("trombocitopenia", "plaqueta"), media("normal", "plaqueta"))
         self.assertGreater(media("trombocitose", "plaqueta"), 2 * media("normal", "plaqueta"))
         self.assertGreater(media("neutrofilia", "leucocito"), media("normal", "leucocito"))
 
     def test_perfil_invalido_e_recusado(self):
-        dados = {"diseases": [{"code": "normal", "lamina": json.load(open(lamina.CAMINHO_PERFIS, encoding="utf-8"))
-                               ["diseases"][0]["lamina"]},
-                              {"code": "x", "lamina": {"hemacias": {"quadrada": 1}}}]}
+        dados = {
+            "diseases": [
+                {
+                    "code": "normal",
+                    "lamina": json.load(open(lamina.CAMINHO_PERFIS, encoding="utf-8"))["diseases"][0]["lamina"],
+                },
+                {"code": "x", "lamina": {"hemacias": {"quadrada": 1}}},
+            ]
+        }
         with tempfile.TemporaryDirectory() as pasta:
             caminho = os.path.join(pasta, "p.json")
             with open(caminho, "w", encoding="utf-8") as f:
@@ -79,8 +96,13 @@ class Testes(unittest.TestCase):
 
     def test_celulas_rompidas_seguem_a_opcao(self):
         def total(opcao):
-            return sum(v for s in range(6) for k, v in lamina.gerar("normal", PERFIS, seed=s, artefatos=opcao)[1]
-                       ["contagem"].items() if k.startswith("artefato_"))
+            return sum(
+                v
+                for s in range(6)
+                for k, v in lamina.gerar("normal", PERFIS, seed=s, artefatos=opcao)[1]["contagem"].items()
+                if k.startswith("artefato_")
+            )
+
         self.assertEqual(total("nenhum"), 0)
         self.assertGreater(total("muitos"), 2)
 
@@ -93,6 +115,7 @@ class Testes(unittest.TestCase):
         def gera(**kw):
             img, notas = lamina.gerar("normal", PERFIS, seed=2, **PEQUENA, **kw)
             return np.asarray(img, float), sum(v for k, v in notas["contagem"].items() if k.startswith("hemacia"))
+
         padrao, n = gera()
         self.assertLess(gera(densidade=0.5)[1], n)
         self.assertGreater(gera(densidade=1.4)[1], n)
@@ -108,8 +131,7 @@ class Testes(unittest.TestCase):
 
     def test_linha_de_comando_grava_imagem_e_anotacao(self):
         with tempfile.TemporaryDirectory() as pasta:
-            main.main(["--doenca", "normal", "--seed", "5", "--saida", pasta,
-                       "--largura", "800", "--altura", "500"])
+            main.main(["--doenca", "normal", "--seed", "5", "--saida", pasta, "--largura", "800", "--altura", "500"])
             self.assertEqual(sorted(os.listdir(pasta)), ["normal_5.jpg", "normal_5.json"])
 
 

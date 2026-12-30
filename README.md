@@ -7,8 +7,9 @@
 [![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![Pillow](https://img.shields.io/badge/Pillow-3776AB?logo=python&logoColor=white)](https://python-pillow.github.io)
-[![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
+[![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![Python](https://img.shields.io/badge/Python%203.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Testes](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/gerador-laminas-hematologicas/tests.yml?label=testes)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/actions/workflows/tests.yml)
 [![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/gerador-laminas-hematologicas?label=atualizado)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/commits/main)
 [![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/gerador-laminas-hematologicas?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/gerador-laminas-hematologicas/releases/latest)
 
@@ -93,7 +94,7 @@ pip install -r requirements.txt
 |---|---|
 | [NumPy](https://numpy.org) | Sorteios, posições, texturas e composição da imagem |
 | [Pillow](https://python-pillow.org) | Máscaras das células, filtros e gravação dos arquivos |
-| [PyQt6](https://www.riverbankcomputing.com/software/pyqt/) | Interface gráfica |
+| [PySide6](https://doc.qt.io/qtforpython-6/) | Interface gráfica |
 
 ## Uso
 
@@ -248,7 +249,7 @@ de cada condição ficam em um arquivo de dados, separadas do código que desenh
 ```mermaid
 flowchart TD
     M[main.py<br/>linha de comando] --> L
-    M -->|sem argumentos| G[gui.py<br/>interface PyQt6]
+    M -->|sem argumentos| G[gui.py<br/>interface PySide6]
     G --> V[visor.py<br/>zoom e escala]
     G --> L[lamina.py<br/>composição e óptica]
     D[(doencas.json<br/>perfis)] --> L
@@ -358,6 +359,6 @@ O resultado fica em `executaveis/`.
 
 Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
 
-Os executáveis incluem o PyQt6, licenciado sob a GPL v3, e a redistribuição deles segue os termos dessa licença.
+Os executáveis gerados a partir desta versão incluem o Qt for Python (PySide6), distribuído sob a LGPL v3. Os publicados antes foram feitos com PyQt6 e seguem a GPL v3.
 
 </div>

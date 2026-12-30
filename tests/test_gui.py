@@ -10,8 +10,8 @@ from unittest import mock
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PyQt6.QtGui import QPixmap
-from PyQt6.QtWidgets import QApplication, QFileDialog, QMessageBox
+from PySide6.QtGui import QPixmap
+from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
 from laminas import gui, lamina
 from laminas.visor import medida
@@ -105,6 +105,7 @@ class TestesInterface(unittest.TestCase):
             while sorted(nomes()) != sorted(certos) and time.monotonic() < fim:
                 APP.processEvents()
             self.assertEqual(sorted(nomes()), sorted(certos))
+
         j = self.j
         j.gerar.click()
         self.espera()
@@ -169,8 +170,11 @@ class TestesInterface(unittest.TestCase):
         self.assertIn("Falha", self.j.situacao.text())
 
     def test_todas_as_celulas_tem_nome(self):
-        for prefixo, tipos in (("hemacia_", lamina.c.HEMACIAS), ("leucocito_", lamina.c.LEUCOCITOS),
-                               ("", lamina.c.INCLUSOES)):
+        for prefixo, tipos in (
+            ("hemacia_", lamina.c.HEMACIAS),
+            ("leucocito_", lamina.c.LEUCOCITOS),
+            ("", lamina.c.INCLUSOES),
+        ):
             for tipo in tipos:
                 self.assertIn(prefixo + tipo, gui.NOMES)
 

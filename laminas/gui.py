@@ -1,6 +1,6 @@
 # Gerador de Lâminas Hematológicas Sintéticas
 # Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia).
-"""Interface gráfica (PyQt6). A geração roda em segundo plano."""
+"""Interface gráfica (PySide6). A geração roda em segundo plano."""
 
 import json
 import os
@@ -10,45 +10,117 @@ import sys
 from collections import Counter
 from datetime import datetime
 
-from PyQt6.QtCore import (QDir, QFileSystemWatcher, QPoint, QSettings, QSignalBlocker, QSize, QStandardPaths, Qt,
-                          QThread, QTimer, QUrl, pyqtSignal)
-from PyQt6.QtGui import (QActionGroup, QDesktopServices, QIcon, QImageReader, QKeySequence, QPainter, QPixmap,
-                         QShortcut)
-from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFrame, QGridLayout,
-                             QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListView, QListWidget, QListWidgetItem,
-                             QMainWindow, QMessageBox, QProgressBar, QPushButton, QScrollArea, QSizePolicy, QSlider,
-                             QSpinBox, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
+from PySide6.QtCore import (
+    QDir,
+    QFileSystemWatcher,
+    QPoint,
+    QSettings,
+    QSignalBlocker,
+    QSize,
+    QStandardPaths,
+    Qt,
+    QThread,
+    QTimer,
+    QUrl,
+    Signal,
+)
+from PySide6.QtGui import (
+    QActionGroup,
+    QDesktopServices,
+    QIcon,
+    QImageReader,
+    QKeySequence,
+    QPainter,
+    QPixmap,
+    QShortcut,
+)
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QApplication,
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QFileDialog,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QListView,
+    QListWidget,
+    QListWidgetItem,
+    QMainWindow,
+    QMessageBox,
+    QProgressBar,
+    QPushButton,
+    QScrollArea,
+    QSizePolicy,
+    QSlider,
+    QSpinBox,
+    QTableWidget,
+    QTableWidgetItem,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
 
 from . import CREDITO, __version__, lamina
 from .visor import Escala, Visor, desenha_escala
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TITULO = "Gerador de Lâminas Hematológicas Sintéticas"
-AUMENTOS = {"100x": ("100x (Imersão em óleo)", "Aumento total de 1000x com ocular de 10x"),
-            "40x": ("40x (A seco)", "Aumento total de 400x com ocular de 10x")}
+AUMENTOS = {
+    "100x": ("100x (Imersão em óleo)", "Aumento total de 1000x com ocular de 10x"),
+    "40x": ("40x (A seco)", "Aumento total de 400x com ocular de 10x"),
+}
 ZOOMS = ("Ajustar", "25%", "50%", "75%", "100%", "150%", "200%", "400%")
 MAX_HISTORICO = 500
 IMAGENS = (".jpg", ".jpeg", ".png")
-GRUPOS = {"hemacia_": "Hemácias", "leucocito_": "Leucócitos", "plaqueta": "Plaquetas", "parasita_": "Parasitas",
-          "artefato_": "Artefatos"}
+GRUPOS = {
+    "hemacia_": "Hemácias",
+    "leucocito_": "Leucócitos",
+    "plaqueta": "Plaquetas",
+    "parasita_": "Parasitas",
+    "artefato_": "Artefatos",
+}
 NOMES = {
-    "hemacia_normal": "Normais", "hemacia_esferocito": "Esferócitos", "hemacia_eliptocito": "Eliptócitos",
-    "hemacia_ovalocito": "Ovalócitos", "hemacia_drepanocito": "Drepanócitos (foice)",
-    "hemacia_codocito": "Codócitos (em alvo)", "hemacia_estomatocito": "Estomatócitos",
-    "hemacia_dacriocito": "Dacriócitos (em lágrima)", "hemacia_esquizocito": "Esquizócitos",
-    "hemacia_equinocito": "Equinócitos (crenadas)", "hemacia_acantocito": "Acantócitos",
-    "hemacia_mordida": "Células mordidas", "hemacia_bolha": "Células em bolha",
-    "hemacia_policromatica": "Policromáticas", "hemacia_densa": "Densas",
-    "leucocito_neutrofilo": "Neutrófilos segmentados", "leucocito_bastonete": "Bastonetes",
-    "leucocito_hipersegmentado": "Neutrófilos hipersegmentados", "leucocito_toxico": "Neutrófilos tóxicos",
-    "leucocito_pseudo_pelger": "Neutrófilos pseudo-Pelger", "leucocito_eosinofilo": "Eosinófilos",
-    "leucocito_basofilo": "Basófilos", "leucocito_linfocito": "Linfócitos",
-    "leucocito_linfocito_reativo": "Linfócitos reativos", "leucocito_monocito": "Monócitos",
-    "leucocito_blasto": "Blastos", "plaqueta": "Isoladas", "plaqueta_agregada": "Em agregados",
-    "parasita_trypanosoma": "Trypanosoma", "howell_jolly": "Corpúsculos de Howell-Jolly",
-    "pontilhado": "Pontilhado basófilo", "plasmodium_anel": "Plasmodium (anel)",
-    "plasmodium_trofozoito": "Plasmodium (trofozoíto)", "plasmodium_gametocito": "Plasmodium (gametócito)",
-    "babesia": "Babesia", "artefato_sombra_nuclear": "Sombras nucleares (células rompidas)",
+    "hemacia_normal": "Normais",
+    "hemacia_esferocito": "Esferócitos",
+    "hemacia_eliptocito": "Eliptócitos",
+    "hemacia_ovalocito": "Ovalócitos",
+    "hemacia_drepanocito": "Drepanócitos (foice)",
+    "hemacia_codocito": "Codócitos (em alvo)",
+    "hemacia_estomatocito": "Estomatócitos",
+    "hemacia_dacriocito": "Dacriócitos (em lágrima)",
+    "hemacia_esquizocito": "Esquizócitos",
+    "hemacia_equinocito": "Equinócitos (crenadas)",
+    "hemacia_acantocito": "Acantócitos",
+    "hemacia_mordida": "Células mordidas",
+    "hemacia_bolha": "Células em bolha",
+    "hemacia_policromatica": "Policromáticas",
+    "hemacia_densa": "Densas",
+    "leucocito_neutrofilo": "Neutrófilos segmentados",
+    "leucocito_bastonete": "Bastonetes",
+    "leucocito_hipersegmentado": "Neutrófilos hipersegmentados",
+    "leucocito_toxico": "Neutrófilos tóxicos",
+    "leucocito_pseudo_pelger": "Neutrófilos pseudo-Pelger",
+    "leucocito_eosinofilo": "Eosinófilos",
+    "leucocito_basofilo": "Basófilos",
+    "leucocito_linfocito": "Linfócitos",
+    "leucocito_linfocito_reativo": "Linfócitos reativos",
+    "leucocito_monocito": "Monócitos",
+    "leucocito_blasto": "Blastos",
+    "plaqueta": "Isoladas",
+    "plaqueta_agregada": "Em agregados",
+    "parasita_trypanosoma": "Trypanosoma",
+    "howell_jolly": "Corpúsculos de Howell-Jolly",
+    "pontilhado": "Pontilhado basófilo",
+    "plasmodium_anel": "Plasmodium (anel)",
+    "plasmodium_trofozoito": "Plasmodium (trofozoíto)",
+    "plasmodium_gametocito": "Plasmodium (gametócito)",
+    "babesia": "Babesia",
+    "artefato_sombra_nuclear": "Sombras nucleares (células rompidas)",
     "artefato_hemacia_rompida": "Hemácias rompidas",
 }
 
@@ -110,8 +182,8 @@ def linhas_estatistica(registros):
 
 
 class Trabalho(QThread):
-    pronta = pyqtSignal(dict)  # registro da lâmina
-    erro = pyqtSignal(str)
+    pronta = Signal(object)  # registro da lâmina
+    erro = Signal(str)
 
     def __init__(self, perfis, codigo, qtd, pasta, opcoes, com_condicao):
         super().__init__()
@@ -125,13 +197,27 @@ class Trabalho(QThread):
                 if self.isInterruptionRequested():
                     break
                 cod = self.codigo or random.choice(list(self.perfis))
-                caminho, notas = lamina.salvar(self.pasta, cod, self.perfis, anotar=False,
-                                               com_condicao=self.com_condicao, seed=seed + i, **self.opcoes)
-                self.pronta.emit({
-                    "caminho": caminho, "codigo": cod, "opcoes": self.opcoes, "seed": seed + i,
-                    "px_um": notas["pixels_por_um"], "contagem": notas["contagem"], "inclusoes": notas["inclusoes"],
-                    "data": datetime.now().strftime("%d/%m/%Y %H:%M"),
-                })
+                caminho, notas = lamina.salvar(
+                    self.pasta,
+                    cod,
+                    self.perfis,
+                    anotar=False,
+                    com_condicao=self.com_condicao,
+                    seed=seed + i,
+                    **self.opcoes,
+                )
+                self.pronta.emit(
+                    {
+                        "caminho": caminho,
+                        "codigo": cod,
+                        "opcoes": self.opcoes,
+                        "seed": seed + i,
+                        "px_um": notas["pixels_por_um"],
+                        "contagem": notas["contagem"],
+                        "inclusoes": notas["inclusoes"],
+                        "data": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                    }
+                )
         except Exception as erro:  # mostrado ao usuário pela janela
             self.erro.emit(str(erro))
 
@@ -227,8 +313,13 @@ class Janela(QMainWindow):
         medidas.addWidget(self.altura, 1, 2)
         medidas.setColumnStretch(0, 1)
         medidas.setColumnStretch(2, 1)
-        prontas = linha(*(botao(f"{l}×{a}", None, lambda l=l, a=a: self.define_medidas(l, a), nome="pequeno")
-                          for l, a in ((1600, 1000), (1920, 1080))), None)
+        prontas = linha(
+            *(
+                botao(f"{l}×{a}", None, lambda l=l, a=a: self.define_medidas(l, a), nome="pequeno")
+                for l, a in ((1600, 1000), (1920, 1080))
+            ),
+            None,
+        )
 
         self.quantidade = self._numero(1, 10000, 1)
         self.quantidade.setFixedWidth(130)
@@ -259,12 +350,19 @@ class Janela(QMainWindow):
         self.avancado = QWidget()
         opcoes = QVBoxLayout(self.avancado)
         opcoes.setContentsMargins(0, 0, 0, 0)
-        for w in (self.rotulo_densidade, self.densidade, rotulo("Coloração", "dica"), self.coloracao,
-                  rotulo("Artefatos (corante e células rompidas)", "dica"), self.artefatos):
+        for w in (
+            self.rotulo_densidade,
+            self.densidade,
+            rotulo("Coloração", "dica"),
+            self.coloracao,
+            rotulo("Artefatos (corante e células rompidas)", "dica"),
+            self.artefatos,
+        ):
             opcoes.addWidget(w)
         self.avancado.hide()
-        self.abre_avancado = botao("Avançado (Densidade, Coloração, Artefatos)", "baixo",
-                                   self.alterna_avancado, nome="avancado")
+        self.abre_avancado = botao(
+            "Avançado (Densidade, Coloração, Artefatos)", "baixo", self.alterna_avancado, nome="avancado"
+        )
 
         formulario = QWidget(objectName="formulario")
         f = QVBoxLayout(formulario)
@@ -274,14 +372,32 @@ class Janela(QMainWindow):
             w.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)  # não alarga o painel
         for w in (self.largura, self.altura):
             w.setMinimumWidth(60)
-        for item in (rotulo("Doença / Condição", "secao"), self.doenca, self.descricao, 6,
-                     rotulo("Aumento", "secao"), self.aumento, self.dica_aumento, 6,
-                     rotulo("Dimensões", "secao"), medidas, prontas, 6,
-                     rotulo("Quantidade", "secao"), self.quantidade, 6,
-                     rotulo("Destino", "secao"), rotulo("Pasta de saída", "dica"), self.pasta,
-                     linha(botao("Escolher pasta…", "pasta", self.escolhe), None),
-                     self.com_condicao, self.exemplo_nome, 4,
-                     self.abre_avancado, self.avancado):
+        for item in (
+            rotulo("Doença / Condição", "secao"),
+            self.doenca,
+            self.descricao,
+            6,
+            rotulo("Aumento", "secao"),
+            self.aumento,
+            self.dica_aumento,
+            6,
+            rotulo("Dimensões", "secao"),
+            medidas,
+            prontas,
+            6,
+            rotulo("Quantidade", "secao"),
+            self.quantidade,
+            6,
+            rotulo("Destino", "secao"),
+            rotulo("Pasta de saída", "dica"),
+            self.pasta,
+            linha(botao("Escolher pasta…", "pasta", self.escolhe), None),
+            self.com_condicao,
+            self.exemplo_nome,
+            4,
+            self.abre_avancado,
+            self.avancado,
+        ):
             if isinstance(item, int):
                 f.addSpacing(item)
             elif isinstance(item, QWidget):
@@ -327,8 +443,9 @@ class Janela(QMainWindow):
         self.subtitulo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.b_salvar = botao("Salvar Lâmina", "salvar", self.salva_copia, "Salvar uma cópia em JPG (Ctrl+S)")
         self.b_png = botao("Exportar PNG", "baixar", self.exporta_png, "Exportar em PNG (Ctrl+E)")
-        self.b_variante = botao("Nova Variante", "mais", self.nova_variante,
-                                "Gerar outra lâmina com as mesmas opções desta (Ctrl+N)")
+        self.b_variante = botao(
+            "Nova Variante", "mais", self.nova_variante, "Gerar outra lâmina com as mesmas opções desta (Ctrl+N)"
+        )
         textos = QVBoxLayout()
         textos.setSpacing(4)
         textos.addLayout(linha(self.titulo, self.selo, None))
@@ -349,7 +466,9 @@ class Janela(QMainWindow):
         self.visor.mudou.connect(self.mostra_zoom)
         lupa = QLabel()
         lupa.setPixmap(icone("lupa").pixmap(17, 17))
-        self.b_ajusta = botao("", "mover", self.visor.ajusta, "Centralizar e ajustar à janela (arraste a imagem para mover)")
+        self.b_ajusta = botao(
+            "", "mover", self.visor.ajusta, "Centralizar e ajustar à janela (arraste a imagem para mover)"
+        )
         self.b_vista = botao("", "baixar", self.salva_vista, "Salvar o trecho visível com a barra de escala")
         self.b_cheia = botao("Visualizar em tela cheia", "tela_cheia", self.tela_cheia, "Tela cheia (F11)")
         ferramentas = QFrame(objectName="ferramentas")
@@ -375,7 +494,8 @@ class Janela(QMainWindow):
         self.miniaturas.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.miniaturas.setFixedWidth(182)
         self.miniaturas.currentItemChanged.connect(
-            lambda item, _: item and self.exibe(self._do_arquivo(item.data(Qt.ItemDataRole.UserRole))))
+            lambda item, _: item and self.exibe(self._do_arquivo(item.data(Qt.ItemDataRole.UserRole)))
+        )
         self.icones_prontos = {}
         self.espera_icones = QTimer(self, singleShot=True, interval=30)
         self.espera_icones.timeout.connect(self._carrega_visiveis)
@@ -400,9 +520,13 @@ class Janela(QMainWindow):
         self.tabela.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.tabela.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.tabela.activated.connect(lambda _: self.abre_do_historico())
-        topo = linha(rotulo("Histórico de Lâminas", "titulo"), None, self.busca,
-                     botao("Visualizar", "olho", self.abre_do_historico, "Abrir a lâmina selecionada"),
-                     botao("Limpar", None, self.limpa_historico, "Limpar o histórico (as imagens são mantidas)"))
+        topo = linha(
+            rotulo("Histórico de Lâminas", "titulo"),
+            None,
+            self.busca,
+            botao("Visualizar", "olho", self.abre_do_historico, "Abrir a lâmina selecionada"),
+            botao("Limpar", None, self.limpa_historico, "Limpar o histórico (as imagens são mantidas)"),
+        )
         return self._painel(topo, self.tabela)
 
     def _aba_estatisticas(self):
@@ -413,9 +537,15 @@ class Janela(QMainWindow):
         self.resumo = rotulo(nome="etiqueta")
         self.numeros = self._tabela("Grupo", "Célula", "Contagem", "% do grupo", "")
         self.numeros.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
-        aviso = rotulo("Contagens das células desenhadas no campo. Inclusões: percentual em relação às hemácias. "
-                       "Os valores são ilustrativos e não servem como referência clínica.", "dica", True)
-        return self._painel(linha(rotulo("Estatísticas", "titulo"), self.resumo, None, self.escopo), self.numeros, aviso)
+        aviso = rotulo(
+            "Contagens das células desenhadas no campo. Inclusões: percentual em relação às hemácias. "
+            "Os valores são ilustrativos e não servem como referência clínica.",
+            "dica",
+            True,
+        )
+        return self._painel(
+            linha(rotulo("Estatísticas", "titulo"), self.resumo, None, self.escopo), self.numeros, aviso
+        )
 
     def _painel(self, topo, *conteudo):
         painel = QWidget(objectName="painel")
@@ -533,8 +663,12 @@ class Janela(QMainWindow):
         self.quantidade.setValue(1)
         self.com_condicao.setChecked(True)
         self.densidade.setValue(100)
-        for caixa, valor in ((self.doenca, "normal"), (self.aumento, "100x"), (self.coloracao, "padrão"),
-                             (self.artefatos, "normal")):
+        for caixa, valor in (
+            (self.doenca, "normal"),
+            (self.aumento, "100x"),
+            (self.coloracao, "padrão"),
+            (self.artefatos, "normal"),
+        ):
             caixa.setCurrentIndex(caixa.findData(valor))
 
     def escolhe(self):
@@ -565,10 +699,18 @@ class Janela(QMainWindow):
             self.trabalho.requestInterruption()
             self.estado("Parando…", "Terminando a lâmina em andamento.", "#f0b95a")
             return
-        self.inicia(self.doenca.currentData(), self.quantidade.value(), dict(
-            largura=self.largura.value(), altura=self.altura.value(), aumento=self.aumento.currentData(),
-            densidade=self.densidade.value() / 100, coloracao=self.coloracao.currentData(),
-            artefatos=self.artefatos.currentData()))
+        self.inicia(
+            self.doenca.currentData(),
+            self.quantidade.value(),
+            dict(
+                largura=self.largura.value(),
+                altura=self.altura.value(),
+                aumento=self.aumento.currentData(),
+                densidade=self.densidade.value() / 100,
+                coloracao=self.coloracao.currentData(),
+                artefatos=self.artefatos.currentData(),
+            ),
+        )
 
     def nova_variante(self):
         if self.atual and self.atual["codigo"] and not self.gerando():
@@ -620,8 +762,10 @@ class Janela(QMainWindow):
         self.barra.setValue(self.feitas)
         if not self.falhou:
             completo = self.feitas == self.trabalho.qtd
-            self.estado("Pronto • 100% completo" if completo else f"Parado • {self.feitas} de {self.trabalho.qtd}",
-                        "Pronto para gerar nova lâmina.")
+            self.estado(
+                "Pronto • 100% completo" if completo else f"Parado • {self.feitas} de {self.trabalho.qtd}",
+                "Pronto para gerar nova lâmina.",
+            )
         self._habilita()
 
     def _habilita(self):
@@ -629,8 +773,19 @@ class Janela(QMainWindow):
         gerando = self.gerando()
         self.gerar.setText(" PARAR" if gerando else " GERAR LÂMINA")
         self.gerar.setIcon(icone("parar" if gerando else "brilho"))
-        for w in (self.b_salvar, self.b_png, self.b_ajusta, self.b_vista, self.b_cheia, self.zoom,
-                  self.a_salvar, self.a_png, self.a_vista, self.a_cheia, self.a_copia):
+        for w in (
+            self.b_salvar,
+            self.b_png,
+            self.b_ajusta,
+            self.b_vista,
+            self.b_cheia,
+            self.zoom,
+            self.a_salvar,
+            self.a_png,
+            self.a_vista,
+            self.a_cheia,
+            self.a_copia,
+        ):
             w.setEnabled(bool(self.atual))
         for w in (self.b_variante, self.a_variante):
             w.setEnabled(bool(self.atual and self.atual["codigo"]) and not gerando)
@@ -771,8 +926,11 @@ class Janela(QMainWindow):
                 self.vigia.addPath(pasta)
             try:
                 with os.scandir(pasta) as entradas:
-                    achados = [(e.stat().st_mtime_ns, e.name, e.path) for e in entradas
-                               if e.name.lower().endswith(IMAGENS) and e.is_file()]
+                    achados = [
+                        (e.stat().st_mtime_ns, e.name, e.path)
+                        for e in entradas
+                        if e.name.lower().endswith(IMAGENS) and e.is_file()
+                    ]
             except OSError:
                 pass  # pasta removida ou arquivo apagado no meio da leitura: o próximo aviso refaz a lista
         achados.sort(reverse=True)
@@ -827,8 +985,14 @@ class Janela(QMainWindow):
     def _marca_atual(self):
         linha_ = -1
         if self.atual:
-            linha_ = next((i for i in range(self.miniaturas.count()) if mesmo_arquivo(
-                self.miniaturas.item(i).data(Qt.ItemDataRole.UserRole), self.atual["caminho"])), -1)
+            linha_ = next(
+                (
+                    i
+                    for i in range(self.miniaturas.count())
+                    if mesmo_arquivo(self.miniaturas.item(i).data(Qt.ItemDataRole.UserRole), self.atual["caminho"])
+                ),
+                -1,
+            )
         with QSignalBlocker(self.miniaturas):  # só marca: não abre a imagem de novo
             self.miniaturas.setCurrentRow(linha_)
 
@@ -853,9 +1017,17 @@ class Janela(QMainWindow):
     def _poe_na_tabela(self, r):
         o = r["opcoes"]
         self.tabela.insertRow(0)
-        for coluna, texto in enumerate((f"#{r['n']:03d}", self._condicao(r), o["aumento"],
-                                        f"{o['largura']} × {o['altura']}", o["coloracao"].capitalize(), r["data"],
-                                        os.path.basename(r["caminho"]))):
+        for coluna, texto in enumerate(
+            (
+                f"#{r['n']:03d}",
+                self._condicao(r),
+                o["aumento"],
+                f"{o['largura']} × {o['altura']}",
+                o["coloracao"].capitalize(),
+                r["data"],
+                os.path.basename(r["caminho"]),
+            )
+        ):
             self.tabela.setItem(0, coluna, QTableWidgetItem(texto))
         self.tabela.item(0, 6).setToolTip(QDir.toNativeSeparators(r["caminho"]))
         self.tabela.item(0, 0).setData(Qt.ItemDataRole.UserRole, r["n"])
@@ -863,8 +1035,9 @@ class Janela(QMainWindow):
 
     def _filtra_linha(self, i):
         texto = self.busca.text().strip().casefold()
-        self.tabela.setRowHidden(i, not any(texto in self.tabela.item(i, c).text().casefold()
-                                            for c in range(self.tabela.columnCount())))
+        self.tabela.setRowHidden(
+            i, not any(texto in self.tabela.item(i, c).text().casefold() for c in range(self.tabela.columnCount()))
+        )
 
     def filtra(self):
         for i in range(self.tabela.rowCount()):
@@ -881,8 +1054,15 @@ class Janela(QMainWindow):
             self.avisa("Espere a geração terminar para limpar o histórico.")
             return
         sim = QMessageBox.StandardButton.Yes
-        if QMessageBox.question(self, "Limpar histórico", "Limpar a lista de lâminas? As imagens salvas são mantidas.",
-                                sim | QMessageBox.StandardButton.No) != sim:
+        if (
+            QMessageBox.question(
+                self,
+                "Limpar histórico",
+                "Limpar a lista de lâminas? As imagens salvas são mantidas.",
+                sim | QMessageBox.StandardButton.No,
+            )
+            != sim
+        ):
             return
         try:
             open(self.arquivo_historico, "w").close()
@@ -933,18 +1113,28 @@ class Janela(QMainWindow):
     # ---------- ajuda ----------
 
     def como_usar(self):
-        QMessageBox.information(self, "Como usar", (
-            "1. Escolha a condição, o aumento, as dimensões e a quantidade.\n"
-            "2. Escolha a pasta de saída e clique em Gerar Lâmina. Cada lâmina é salva nela em JPG.\n"
-            "3. No visor, use a roda do mouse para o zoom e arraste para mover.\n\n"
-            "Nova Variante gera outra lâmina com as mesmas opções da que está na tela.\n"
-            "Histórico guarda as lâminas geradas; clique duas vezes para reabrir.\n"
-            "Estatísticas mostra a contagem de células da lâmina ou de todo o histórico."))
+        QMessageBox.information(
+            self,
+            "Como usar",
+            (
+                "1. Escolha a condição, o aumento, as dimensões e a quantidade.\n"
+                "2. Escolha a pasta de saída e clique em Gerar Lâmina. Cada lâmina é salva nela em JPG.\n"
+                "3. No visor, use a roda do mouse para o zoom e arraste para mover.\n\n"
+                "Nova Variante gera outra lâmina com as mesmas opções da que está na tela.\n"
+                "Histórico guarda as lâminas geradas; clique duas vezes para reabrir.\n"
+                "Estatísticas mostra a contagem de células da lâmina ou de todo o histórico."
+            ),
+        )
 
     def sobre(self):
-        QMessageBox.about(self, "Sobre", (
-            f"<b>{TITULO}</b><br>Versão {__version__}<br><br>{CREDITO}<br><br>"
-            "Imagens sintéticas para ensino e pesquisa. Não servem para diagnóstico."))
+        QMessageBox.about(
+            self,
+            "Sobre",
+            (
+                f"<b>{TITULO}</b><br>Versão {__version__}<br><br>{CREDITO}<br><br>"
+                "Imagens sintéticas para ensino e pesquisa. Não servem para diagnóstico."
+            ),
+        )
 
     def _ajusta_largura(self):
         estreita = self.width() < 1200

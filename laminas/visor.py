@@ -2,19 +2,20 @@
 # Desenvolvido por Evandro Santos para fins acadêmicos (curso de Hematologia).
 """Visor da lâmina: zoom, arraste e barra de escala em µm."""
 
-from PyQt6.QtCore import QRectF, QSize, Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QPainter, QPixmap
-from PyQt6.QtWidgets import QGraphicsScene, QGraphicsView, QWidget
+from PySide6.QtCore import QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QPainter, QPixmap
+from PySide6.QtWidgets import QGraphicsScene, QGraphicsView, QWidget
 
 ZOOM_MIN, ZOOM_MAX = 0.05, 8.0
 
 
 class Visor(QGraphicsView):
-    mudou = pyqtSignal(float)  # zoom atual (1.0 = 100%)
+    mudou = Signal(float)  # zoom atual (1.0 = 100%)
 
     def __init__(self):
-        super().__init__(QGraphicsScene())
-        self.cena = self.scene()
+        super().__init__()
+        self.cena = QGraphicsScene(self)
+        self.setScene(self.cena)
         self.item = self.cena.addPixmap(QPixmap())
         self.item.setTransformationMode(Qt.TransformationMode.SmoothTransformation)
         self.ajustado = True
