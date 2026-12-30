@@ -355,10 +355,6 @@ O resultado fica em `executaveis/`.
 - Corpos de Heinz não são desenhados, pois exigem coloração supravital.
 - Não há evidência de que modelos treinados só com estas imagens funcionem em lâminas reais.
 
-## Autor
-
-**Evandro Santos**. Projeto acadêmico desenvolvido para o curso de Hematologia.
-
 ## Licença
 
 Distribuído sob a licença [MIT](LICENSE): uso, modificação e distribuição livres, mantendo o crédito ao autor.
