@@ -10,3 +10,6 @@ outputs/
 
 # cópias repetidas de imagens
 docs/*-1.png
+
+# executáveis são publicados na aba Releases
+/executaveis/
